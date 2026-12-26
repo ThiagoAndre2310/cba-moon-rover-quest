@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Home page sections live in `src/components/site/`, one file per section, composed in `src/routes/index.tsx`. Why: keeps each composition independent so sections don't share one layout.
+- Brand colors, gradients, fonts and motion classes are tokens/utilities in `src/styles.css`; components use them (`bg-navy`, `text-glow`, `eyebrow`, `reveal`), never hex values. Why: one place to retune the identity.
+- Motion uses the `Reveal` component and `useParallax` hook plus CSS; no animation library. Why: small bundle and consistent reduced-motion handling.
+- Shared copy constants (nav items, contact email) live in `src/components/site/content.ts`. Why: header, footer and CTA stay in sync.

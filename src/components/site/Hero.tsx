@@ -1,0 +1,156 @@
+import { Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+
+import heroImage from "@/assets/hero-rover.jpg";
+import { useParallax } from "@/hooks/use-parallax";
+
+import { ActionLink } from "./ActionLink";
+import { HeroMedia } from "./HeroMedia";
+
+const FACTS = [
+  { value: "02", label: "Pilotos a bordo" },
+  { value: "100%", label: "Propulsión humana" },
+  { value: "≈ 0,8 km", label: "Terreno con obstáculos" },
+  { value: "1,5 m", label: "Cubo de plegado" },
+];
+
+const delay = (ms: number) => ({ "--line-delay": `${ms}ms` }) as CSSProperties;
+
+export function Hero() {
+  const mediaRef = useParallax<HTMLDivElement>(-0.18);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.play().catch(() => undefined);
+  }, []);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => undefined);
+    else video.pause();
+  };
+
+  return (
+    <section
+      id="inicio"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-primary-foreground"
+    >
+      <div className="absolute inset-0 -z-20 overflow-hidden">
+        <div ref={mediaRef} className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform">
+          <HeroMedia
+            poster={heroImage}
+            videoRef={videoRef}
+            playing={playing}
+            onPlayingChange={setPlaying}
+          />
+        </div>
+      </div>
+
+      {/* Light control: readable copy on the left, open sky on the right */}
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/70 to-transparent lg:via-ink/45" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-ink via-ink/60 to-transparent" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-ink/80 to-transparent" />
+
+      {/* Orbital trajectories */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 600 600"
+        fill="none"
+        className="pointer-events-none absolute -top-24 -right-40 -z-10 size-[34rem] text-glow opacity-50 sm:size-[44rem] lg:-top-32 lg:-right-32 lg:size-[56rem]"
+      >
+        <g className="orbit-slow">
+          <circle cx="300" cy="300" r="280" stroke="currentColor" strokeOpacity="0.28" strokeDasharray="2 10" />
+          <circle cx="300" cy="20" r="4" fill="currentColor" />
+        </g>
+        <g className="orbit-mid">
+          <ellipse
+            cx="300"
+            cy="300"
+            rx="230"
+            ry="120"
+            transform="rotate(-24 300 300)"
+            stroke="currentColor"
+            strokeOpacity="0.35"
+          />
+          <circle cx="510" cy="206" r="3" fill="currentColor" />
+        </g>
+        <circle cx="300" cy="300" r="170" stroke="currentColor" strokeOpacity="0.14" />
+        <path d="M300 0v600M0 300h600" stroke="currentColor" strokeOpacity="0.08" />
+      </svg>
+
+      <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-end px-5 pt-32 sm:px-8 lg:px-12">
+        <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-9">
+            <p className="eyebrow fade-in flex items-center gap-4 text-glow" style={delay(100)}>
+              <span className="relative grid size-2 place-items-center">
+                <span className="absolute size-2 rounded-full bg-glow motion-safe:animate-[ping-soft_2.4s_ease-out_infinite]" />
+                <span className="size-1.5 rounded-full bg-glow" />
+              </span>
+              Equipo estudiantil · Human Exploration Rover Challenge
+            </p>
+
+            <h1 className="mt-7 text-[clamp(2.75rem,7.2vw,7rem)] leading-[0.94] tracking-[-0.035em]">
+              <span className="line-mask" style={delay(200)}>
+                <span className="font-light">Ingeniería que</span>
+              </span>
+              <span className="line-mask" style={delay(320)}>
+                <span className="font-semibold">aprende a</span>
+              </span>
+              <span className="line-mask" style={delay(440)}>
+                <span className="font-semibold text-glow">explorar.</span>
+              </span>
+            </h1>
+          </div>
+
+          <div className="fade-in lg:col-span-3 lg:pb-4" style={delay(800)}>
+            <p className="max-w-sm text-base leading-relaxed text-primary-foreground/80 lg:text-[0.9375rem]">
+              Diseñamos, fabricamos y pilotamos un rover de propulsión humana. Y convertimos cada
+              prototipo en una clase abierta de ciencia.
+            </p>
+          </div>
+        </div>
+
+        <div className="fade-in mt-10 flex flex-wrap items-center gap-4" style={delay(950)}>
+          <ActionLink href="#rover">Conoce el rover</ActionLink>
+          <ActionLink href="#educacion" tone="outline">
+            Programa educativo
+          </ActionLink>
+          <button
+            type="button"
+            onClick={toggleVideo}
+            aria-label={playing ? "Pausar video de fondo" : "Reproducir video de fondo"}
+            className="ml-auto grid size-11 place-items-center rounded-full text-primary-foreground/80 ring-1 ring-inset ring-primary-foreground/30 transition-colors duration-300 hover:bg-primary-foreground/10 hover:text-primary-foreground"
+          >
+            {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+          </button>
+        </div>
+
+        <dl
+          className="fade-in mt-12 grid grid-cols-2 border-t border-primary-foreground/15 lg:mt-14 lg:grid-cols-4"
+          style={delay(1100)}
+        >
+          {FACTS.map((fact, index) => (
+            <div
+              key={fact.label}
+              className={
+                "flex flex-col-reverse gap-1 py-5 pr-4 lg:py-7 " +
+                (index % 2 === 1 ? "border-l border-primary-foreground/15 pl-5 " : "") +
+                (index === 2 ? "lg:border-l lg:border-primary-foreground/15 lg:pl-5 " : "") +
+                (index >= 2 ? "border-t border-primary-foreground/15 lg:border-t-0" : "")
+              }
+            >
+              <dt className="eyebrow text-primary-foreground/60">{fact.label}</dt>
+              <dd className="text-2xl font-medium tracking-tight sm:text-3xl">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+    </section>
+  );
+}
