@@ -156,7 +156,7 @@ export function RoverSystems() {
                   ),
                 )}
                 <p className="eyebrow absolute top-4 left-4 text-primary-foreground/50 sm:left-8">
-                  Vista lateral · Esquema conceptual
+                  Vista lateral<span className="hidden sm:inline"> · Esquema conceptual</span>
                 </p>
                 <p className="eyebrow absolute top-4 right-4 text-glow sm:right-8">
                   0{currentIndex + 1} / 0{SYSTEMS.length}
