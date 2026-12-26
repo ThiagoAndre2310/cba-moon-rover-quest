@@ -95,7 +95,7 @@ export function RoverSystems() {
         </div>
 
         <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-3">
+          <Reveal className="min-w-0 lg:col-span-3">
             <div
               role="tablist"
               aria-label="Subsistemas del rover"
@@ -142,7 +142,7 @@ export function RoverSystems() {
             </div>
           </Reveal>
 
-          <Reveal variant="fade" delay={120} className="lg:col-span-9">
+          <Reveal variant="fade" delay={120} className="min-w-0 lg:col-span-9">
             <div className="relative">
               {/* Drawing frame */}
               <div className="relative border border-primary-foreground/12 bg-ink/40 px-3 pt-10 pb-4 sm:px-8 sm:pt-12">
