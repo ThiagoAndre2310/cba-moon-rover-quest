@@ -4,11 +4,11 @@ import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
 const PHASES = [
-  { name: "Investigación", body: "Estudiamos el reglamento, el terreno y lo aprendido en temporadas anteriores." },
+  { name: "Investigación", body: "Estudiamos el reglamento, el terreno y las soluciones que ya existen." },
   { name: "Diseño CAD", body: "Modelamos y simulamos cada pieza antes de cortar el primer tubo." },
   { name: "Fabricación", body: "Corte, soldadura, mecanizado e impresión 3D en nuestro taller." },
   { name: "Pruebas", body: "Rodamos sobre obstáculos reales, medimos y volvemos a iterar." },
-  { name: "Competencia", body: "Dos pilotos, un recorrido y todo el equipo detrás de cada metro." },
+  { name: "Competencia", body: "Un recorrido de obstáculos y todo el equipo detrás de cada metro." },
 ];
 
 // Node positions along the trajectory, in the 1000 x 120 drawing space.

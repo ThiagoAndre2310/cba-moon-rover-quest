@@ -8,10 +8,10 @@ import { ActionLink } from "./ActionLink";
 import { HeroMedia } from "./HeroMedia";
 
 const FACTS = [
-  { value: "02", label: "Pilotos a bordo" },
-  { value: "100%", label: "Propulsión humana" },
-  { value: "≈ 0,8 km", label: "Terreno con obstáculos" },
-  { value: "1,5 m", label: "Cubo de plegado" },
+  { value: "Propulsión humana", label: "Energía" },
+  { value: "Hecho por estudiantes", label: "Origen" },
+  { value: "Terreno de otro mundo", label: "Desafío" },
+  { value: "Ciencia abierta", label: "Propósito" },
 ];
 
 const delay = (ms: number) => ({ "--line-delay": `${ms}ms` }) as CSSProperties;
@@ -117,8 +117,8 @@ export function Hero() {
 
         <div className="fade-in mt-10 flex flex-wrap items-center gap-4" style={delay(950)}>
           <ActionLink href="#rover">Conoce el rover</ActionLink>
-          <ActionLink href="#educacion" tone="outline">
-            Programa educativo
+          <ActionLink to="/educacion" tone="outline">
+            Hub Educativo STEM
           </ActionLink>
           <button
             type="button"
@@ -145,7 +145,7 @@ export function Hero() {
               }
             >
               <dt className="eyebrow text-primary-foreground/60">{fact.label}</dt>
-              <dd className="text-2xl font-medium tracking-tight sm:text-3xl">{fact.value}</dd>
+              <dd className="text-lg leading-snug font-medium tracking-tight sm:text-xl lg:text-2xl">{fact.value}</dd>
             </div>
           ))}
         </dl>

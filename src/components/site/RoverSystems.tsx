@@ -26,7 +26,7 @@ const SYSTEMS: { id: SystemId; name: string; summary: string; criteria: string[]
     id: "transmision",
     name: "Transmisión",
     summary:
-      "Toda la potencia viene de los dos pilotos. La transmisión reparte ese esfuerzo para subir pendientes sin perder cadencia.",
+      "Toda la potencia viene de quienes pilotan. La transmisión reparte ese esfuerzo para subir pendientes sin perder cadencia.",
     criteria: ["Relaciones para pendiente", "Eficiencia mecánica", "Mantenimiento en pista"],
   },
   {

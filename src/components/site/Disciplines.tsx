@@ -1,35 +1,20 @@
-import { Atom, Cog, DraftingCompass, RadioTower } from "lucide-react";
+import { Atom, Cog, DraftingCompass, RadioTower, type LucideIcon } from "lucide-react";
 
+import { TEAM_AREAS, type TeamAreaId } from "./data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
-const AREAS = [
-  {
-    icon: Cog,
-    name: "Mecánica y manufactura",
-    body: "Estructuras, transmisión y fabricación de cada componente del rover.",
-  },
-  {
-    icon: DraftingCompass,
-    name: "Diseño y simulación",
-    body: "Modelado CAD, análisis de esfuerzos y planos listos para taller.",
-  },
-  {
-    icon: Atom,
-    name: "Física y experimentación",
-    body: "Ensayos, mediciones y datos para validar lo que el modelo promete.",
-  },
-  {
-    icon: RadioTower,
-    name: "Comunicación y divulgación",
-    body: "Contenido, alianzas y actividades que acercan el proyecto a la comunidad.",
-  },
-];
+const ICONS: Record<TeamAreaId, LucideIcon> = {
+  mecanica: Cog,
+  diseno: DraftingCompass,
+  fisica: Atom,
+  divulgacion: RadioTower,
+};
 
 export function Disciplines() {
   return (
     <section
-      id="equipo"
+      id="disciplinas"
       className="relative isolate overflow-hidden bg-navy py-24 text-primary-foreground sm:py-32 lg:py-40"
     >
       <p
@@ -42,8 +27,8 @@ export function Disciplines() {
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
           <Reveal>
-            <SectionLabel index="05" className="text-glow">
-              Equipo
+            <SectionLabel index="02" className="text-glow">
+              Áreas de trabajo
             </SectionLabel>
           </Reveal>
           <Reveal delay={80}>
@@ -61,15 +46,17 @@ export function Disciplines() {
         </div>
 
         <ul className="mt-16 grid sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
-          {AREAS.map((area, index) => (
-            <li key={area.name}>
+          {TEAM_AREAS.map((area, index) => {
+            const Icon = ICONS[area.id];
+            return (
+            <li key={area.id}>
               <Reveal delay={index * 90} className="h-full">
                 <div className="group relative h-full border-t border-primary-foreground/15 py-8 pr-6 sm:pl-6 lg:border-t-0 lg:border-l lg:py-2 lg:pl-8">
                   <span
                     aria-hidden="true"
                     className="absolute top-0 left-0 hidden h-0 w-px bg-glow transition-[height] duration-700 ease-out-expo group-hover:h-full lg:block"
                   />
-                  <area.icon
+                  <Icon
                     strokeWidth={1.25}
                     className="size-10 text-glow transition-transform duration-700 ease-out-expo group-hover:rotate-12 group-hover:scale-110"
                   />
@@ -83,7 +70,8 @@ export function Disciplines() {
                 </div>
               </Reveal>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

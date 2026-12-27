@@ -27,7 +27,7 @@ export function Outreach() {
   const imageRef = useParallax<HTMLImageElement>(0.06);
 
   return (
-    <section id="educacion" className="relative overflow-hidden bg-background pt-6 pb-24 sm:pb-32 lg:pt-10 lg:pb-40">
+    <section id="programas" className="relative overflow-hidden bg-background pt-6 pb-24 sm:pb-32 lg:pt-10 lg:pb-40">
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12">
           <Reveal variant="clip" className="lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:-ml-12 min-[90rem]:-ml-[calc((100vw_-_90rem)/2_+_3rem)]">
@@ -49,8 +49,8 @@ export function Outreach() {
 
           <div className="relative z-10 -mt-16 ml-6 bg-background pt-10 pl-8 sm:ml-16 sm:pl-12 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-28 lg:ml-0 lg:self-start lg:py-14 lg:pl-14">
             <Reveal>
-              <SectionLabel index="04" className="text-azure">
-                Educación
+              <SectionLabel index="01" className="text-azure">
+                Programas
               </SectionLabel>
             </Reveal>
             <Reveal delay={80}>
@@ -61,8 +61,8 @@ export function Outreach() {
             </Reveal>
             <Reveal delay={160}>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-                La divulgación no es un extra del proyecto: es la mitad de la misión. Cada temporada
-                llevamos el rover fuera del taller.
+                La divulgación no es un extra del proyecto: es la mitad de la misión. Por eso el
+                rover también sale del taller.
               </p>
             </Reveal>
           </div>

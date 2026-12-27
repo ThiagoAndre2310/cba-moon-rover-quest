@@ -1,5 +1,7 @@
+import { Link } from "@tanstack/react-router";
+
 import { Wordmark } from "./BrandMark";
-import { CONTACT_EMAIL, NAV_ITEMS } from "./content";
+import { CONTACT_EMAIL, CONTACT_EMAIL_IS_PROVISIONAL, NAV_ITEMS } from "./content";
 
 export function SiteFooter() {
   return (
@@ -17,23 +19,38 @@ export function SiteFooter() {
             <p className="eyebrow text-primary-foreground/45">Explorar</p>
             <ul className="mt-5 space-y-3">
               {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} className="link-sweep pb-0.5 text-sm text-primary-foreground/80 hover:text-primary-foreground">
-                    {item.label}
-                  </a>
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="link-sweep pb-0.5 text-sm text-primary-foreground/80 hover:text-primary-foreground"
+                  >
+                    {item.title}
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div className="lg:col-span-4">
-            <p className="eyebrow text-primary-foreground/45">Contacto</p>
+            <p className="eyebrow flex flex-wrap items-center gap-3 text-primary-foreground/45">
+              Contacto
+              {CONTACT_EMAIL_IS_PROVISIONAL && (
+                <span className="rounded-full px-2.5 py-1 text-[0.5625rem] text-glow ring-1 ring-inset ring-glow/50">
+                  Provisional
+                </span>
+              )}
+            </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="link-sweep mt-5 inline-block pb-1 text-xl font-light tracking-tight break-all sm:text-2xl"
             >
               {CONTACT_EMAIL}
             </a>
+            {CONTACT_EMAIL_IS_PROVISIONAL && (
+              <p className="mt-3 max-w-xs text-xs leading-relaxed text-primary-foreground/55">
+                Dirección provisional mientras el equipo confirma su correo oficial.
+              </p>
+            )}
           </div>
         </div>
 

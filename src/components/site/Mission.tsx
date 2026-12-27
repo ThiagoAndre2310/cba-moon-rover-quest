@@ -9,7 +9,7 @@ const PILLARS = [
   {
     index: "A",
     title: "Desafío de ingeniería",
-    body: "Un vehículo para dos pilotos, sin motor, capaz de superar pendientes, cráteres y roca suelta. Cada pieza se calcula, se fabrica y se pone a prueba en el taller.",
+    body: "Un vehículo tripulado y sin motor, capaz de superar pendientes, cráteres y roca suelta. Cada pieza se calcula, se fabrica y se pone a prueba en el taller.",
   },
   {
     index: "B",

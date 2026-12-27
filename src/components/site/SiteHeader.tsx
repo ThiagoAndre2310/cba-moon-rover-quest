@@ -1,3 +1,4 @@
+import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { cn } from "@/lib/utils";
@@ -8,10 +9,11 @@ import { NAV_ITEMS } from "./content";
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const pathname = useLocation({ select: (location) => location.pathname });
 
   useEffect(() => {
+    setOpen(false);
     const onScroll = () => {
       setScrolled(window.scrollY > 48);
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -21,23 +23,7 @@ export function SiteHeader() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -62,33 +48,27 @@ export function SiteHeader() {
         )}
       >
         <div className="mx-auto flex h-18 max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8 lg:h-20 lg:px-12">
-          <a href="#inicio" aria-label="CBA HERC, ir al inicio" onClick={() => setOpen(false)}>
+          <Link to="/" aria-label="CBA HERC, ir al inicio" onClick={() => setOpen(false)}>
             <Wordmark />
-          </a>
+          </Link>
 
           <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex items-center gap-9">
               {NAV_ITEMS.map((item, index) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={active === item.id ? "true" : undefined}
-                    className={cn(
-                      "group relative flex items-baseline gap-2 py-2 text-sm transition-colors duration-300",
-                      active === item.id
-                        ? "text-primary-foreground"
-                        : "text-primary-foreground/65 hover:text-primary-foreground",
-                    )}
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    activeOptions={{ exact: true }}
+                    activeProps={{ className: "text-primary-foreground" }}
+                    inactiveProps={{
+                      className: "text-primary-foreground/65 hover:text-primary-foreground",
+                    }}
+                    className="group relative flex items-baseline gap-2 py-2 text-sm transition-colors duration-300"
                   >
                     <span className="font-mono text-[0.625rem] text-glow/70">0{index + 1}</span>
                     {item.label}
-                    <span
-                      className={cn(
-                        "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-glow transition-transform duration-500 ease-out-expo",
-                        active === item.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
-                      )}
-                    />
-                  </a>
+                    <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-glow transition-transform duration-500 ease-out-expo group-hover:scale-x-100 group-aria-[current=page]:scale-x-100" />
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -145,21 +125,23 @@ export function SiteHeader() {
           <ul>
             {NAV_ITEMS.map((item, index) => (
               <li
-                key={item.id}
+                key={item.to}
                 className={cn(
                   "border-b border-primary-foreground/12 transition-[opacity,transform] duration-700 ease-out-expo",
                   open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
                 )}
                 style={{ transitionDelay: open ? `${80 + index * 60}ms` : "0ms" } as CSSProperties}
               >
-                <a
-                  href={`#${item.id}`}
+                <Link
+                  to={item.to}
+                  activeOptions={{ exact: true }}
+                  activeProps={{ className: "text-glow" }}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-5 py-5 text-4xl font-light tracking-tight"
+                  className="flex items-baseline gap-5 py-5 text-3xl font-light tracking-tight sm:text-4xl"
                 >
                   <span className="font-mono text-xs text-glow">0{index + 1}</span>
-                  {item.label}
-                </a>
+                  {item.title}
+                </Link>
               </li>
             ))}
           </ul>

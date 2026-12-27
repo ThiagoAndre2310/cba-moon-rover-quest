@@ -3,7 +3,7 @@ import type { RefObject } from "react";
 import loopVideo from "@/assets/rover-terreno-loop.mp4.asset.json";
 
 const ALT =
-  "Dos pilotos estudiantes conducen un rover de propulsión humana sobre un terreno rocoso al anochecer";
+  "Estudiantes conducen un rover de propulsión humana sobre un terreno rocoso al anochecer";
 
 type HeroMediaProps = {
   poster: string;

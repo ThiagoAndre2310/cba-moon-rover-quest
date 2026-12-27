@@ -11,21 +11,26 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { SiteFooter } from "../components/site/SiteFooter";
+import { SiteHeader } from "../components/site/SiteHeader";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="relative isolate flex min-h-svh items-center justify-center bg-gradient-deep px-5 py-32 text-primary-foreground">
+      <div aria-hidden="true" className="blueprint-grid absolute inset-0 -z-10" />
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Página no encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="eyebrow text-glow">Error 404</p>
+        <h1 className="mt-6 text-5xl font-light tracking-tight">
+          Fuera de <span className="font-semibold">trayectoria.</span>
+        </h1>
+        <p className="mt-5 leading-relaxed text-primary-foreground/70">
           La página que buscas no existe o cambió de lugar.
         </p>
-        <div className="mt-6">
+        <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-primary-foreground px-7 text-sm font-medium text-navy transition-colors hover:bg-sky"
           >
             Volver al inicio
           </Link>
@@ -130,7 +135,17 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-background focus:px-5 focus:py-3 focus:text-sm focus:text-navy"
+      >
+        Saltar al contenido
+      </a>
+      <SiteHeader />
+      <main id="contenido">
+        <Outlet />
+      </main>
+      <SiteFooter />
     </QueryClientProvider>
   );
 }

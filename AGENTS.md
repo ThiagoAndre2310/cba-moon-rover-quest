@@ -31,7 +31,8 @@ use the editor.
 
 ## Project rules
 
-- Home page sections live in `src/components/site/`, one file per section, composed in `src/routes/index.tsx`. Why: keeps each composition independent so sections don't share one layout.
+- Page sections live in `src/components/site/`, one file per section, composed in the page's file under `src/routes/`; header, footer and `<main>` are in `__root.tsx`. Why: keeps each composition independent and the frame shared.
+- Lists the team supplies (members, mentors, partners, events, resources) are typed arrays in `src/components/site/data.ts`; sections render an empty "por anunciar" state when a list is empty. Why: adding real entries is a data edit, and nothing invented reaches the site.
 - Brand colors, gradients, fonts and motion classes are tokens/utilities in `src/styles.css`; components use them (`bg-navy`, `text-glow`, `eyebrow`, `reveal`), never hex values. Why: one place to retune the identity.
 - Motion uses the `Reveal` component and `useParallax` hook plus CSS; no animation library. Why: small bundle and consistent reduced-motion handling.
 - Shared copy constants (nav items, contact email) live in `src/components/site/content.ts`. Why: header, footer and CTA stay in sync.
