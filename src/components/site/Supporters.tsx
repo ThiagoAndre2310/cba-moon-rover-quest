@@ -63,17 +63,32 @@ export function Supporters() {
                 {group.people.length > 0 ? (
                   <ul className="mt-8 space-y-4">
                     {group.people.map((person) => (
-                      <li key={person.name} className="flex flex-wrap items-baseline gap-x-4">
-                        {person.url ? (
-                          <a href={person.url} className="link-sweep pb-0.5 text-lg font-medium text-navy">
-                            {person.name}
-                          </a>
-                        ) : (
-                          <span className="text-lg font-medium text-navy">{person.name}</span>
-                        )}
-                        {person.detail ? (
-                          <span className="text-sm text-muted-foreground">{person.detail}</span>
+                      <li key={person.name} className="flex items-center gap-4">
+                        {person.logo ? (
+                          <img
+                            src={person.logo}
+                            alt=""
+                            loading="lazy"
+                            className="size-12 shrink-0 object-contain"
+                          />
                         ) : null}
+                        <div className="min-w-0">
+                          {person.url ? (
+                            <a
+                              href={person.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="link-sweep pb-0.5 text-lg font-medium text-navy"
+                            >
+                              {person.name}
+                            </a>
+                          ) : (
+                            <p className="text-lg font-medium text-navy">{person.name}</p>
+                          )}
+                          {person.detail ? (
+                            <p className="mt-0.5 text-sm text-muted-foreground">{person.detail}</p>
+                          ) : null}
+                        </div>
                       </li>
                     ))}
                   </ul>

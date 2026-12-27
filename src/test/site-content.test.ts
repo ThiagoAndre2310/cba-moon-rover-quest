@@ -8,6 +8,7 @@ import {
   MENTORS,
   PARTNERS,
   TEAM_MEMBERS,
+  contentProblems,
   splitEvents,
   type ActivityEvent,
 } from "@/components/site/data";
@@ -46,5 +47,39 @@ describe("Activities agenda", () => {
 describe("Team-supplied content", () => {
   it("ships no members, mentors, partners or events until the team provides them", () => {
     expect([TEAM_MEMBERS, MENTORS, PARTNERS, EVENTS].map((list) => list.length)).toEqual([0, 0, 0, 0]);
+  });
+});
+
+describe("Checks on team-supplied entries", () => {
+  const empty = { members: [], mentors: [], partners: [], events: [] };
+
+  it("accepts complete entries", () => {
+    expect(
+      contentProblems({
+        members: [{ name: "A", role: "Rol", area: "mecanica" }],
+        mentors: [{ name: "B" }],
+        partners: [{ name: "C", url: "https://example.org" }],
+        events: [{ title: "D", date: "2027-02-28", summary: "Resumen" }],
+      }),
+    ).toEqual([]);
+  });
+
+  it("flags a day that does not exist, a missing role, a repeated name and a non-https address", () => {
+    expect(
+      contentProblems({ ...empty, events: [{ title: "D", date: "2027-02-30", summary: "x" }] }),
+    ).toHaveLength(1);
+    expect(
+      contentProblems({ ...empty, members: [{ name: "A", role: " ", area: "diseno" }] }),
+    ).toHaveLength(1);
+    expect(contentProblems({ ...empty, mentors: [{ name: "B" }, { name: "b " }] })).toHaveLength(1);
+    expect(
+      contentProblems({ ...empty, partners: [{ name: "C", url: "www.example.org" }] }),
+    ).toHaveLength(1);
+  });
+
+  it("finds nothing wrong with what the site publishes", () => {
+    expect(
+      contentProblems({ members: TEAM_MEMBERS, mentors: MENTORS, partners: PARTNERS, events: EVENTS }),
+    ).toEqual([]);
   });
 });

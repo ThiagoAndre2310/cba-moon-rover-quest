@@ -33,6 +33,16 @@ function EventList({ events, muted = false }: { events: ActivityEvent[]; muted?:
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
                   {event.summary}
                 </p>
+                {event.link ? (
+                  <a
+                    href={event.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-sweep mt-4 inline-block pb-1 text-sm font-medium text-deep"
+                  >
+                    Más información →
+                  </a>
+                ) : null}
               </div>
             </div>
           </Reveal>
