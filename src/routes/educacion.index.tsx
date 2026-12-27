@@ -12,7 +12,7 @@ const TITLE = "Hub Educativo STEM — CBA HERC";
 const DESCRIPTION =
   "Talleres, rutas de aprendizaje y recursos de ciencia e ingeniería que nacen del rover de CBA HERC, para escuelas, docentes y estudiantes.";
 
-export const Route = createFileRoute("/educacion")({
+export const Route = createFileRoute("/educacion/")({
   head: () => ({
     meta: [
       { title: TITLE },
