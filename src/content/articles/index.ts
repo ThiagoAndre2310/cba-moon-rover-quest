@@ -78,66 +78,6 @@ export const ARTICLES: ArticleMeta[] = [
     },
     keywords: ["estructura", "armadura", "esfuerzo", "tensión", "compresión", "aluminio", "estática"],
   },
-  {
-    slug: "ruedas-sin-aire",
-    title: "Ruedas sin aire: presión de contacto y terreno suelto",
-    summary:
-      "Por qué una rueda que se deforma se hunde menos, y cómo se mide la rigidez de una rueda que no puede pincharse.",
-    category: "ingenieria",
-    readingMinutes: 3,
-    cover: {
-      src: wheelImage,
-      alt: "Detalle de una rueda de rover sin neumático de aire sobre terreno suelto",
-      width: 1152,
-      height: 1440,
-    },
-    keywords: ["presión", "huella", "regolito", "rigidez", "tracción", "suelo"],
-  },
-  {
-    slug: "geometria-del-giro",
-    title: "Geometría del giro: por qué las ruedas no apuntan igual",
-    summary:
-      "En una curva cada rueda recorre un círculo distinto. Con trigonometría básica se calcula el ángulo que necesita cada una.",
-    category: "matematicas",
-    readingMinutes: 3,
-    cover: {
-      src: tableImage,
-      alt: "Vista cenital de una mesa de taller con planos de un rover y varias manos señalando el diseño",
-      width: 1152,
-      height: 1440,
-    },
-    keywords: ["dirección", "Ackermann", "trigonometría", "tangente", "radio de giro", "curva"],
-  },
-  {
-    slug: "simular-el-rover-en-codigo",
-    title: "Simular antes de construir: un rover en veinte líneas",
-    summary:
-      "Un programa corto en Python que avanza el tiempo paso a paso y predice cómo acelera un vehículo en una pendiente.",
-    category: "programacion",
-    readingMinutes: 3,
-    cover: {
-      src: cadImage,
-      alt: "Un estudiante revisa el modelo de un rover en la pantalla de una computadora",
-      width: 1536,
-      height: 1024,
-    },
-    keywords: ["Python", "código", "simulación", "Euler", "modelo", "aceleración", "pendiente"],
-  },
-  {
-    slug: "lazo-de-control",
-    title: "Sensores y lazos de control: cómo se corrige un robot",
-    summary:
-      "Medir, comparar y corregir: el ciclo de realimentación que usan los robots para mantener una velocidad o una dirección.",
-    category: "robotica",
-    readingMinutes: 3,
-    cover: {
-      src: terrainImage,
-      alt: "Un rover avanza sobre un terreno rocoso",
-      width: 1792,
-      height: 1008,
-    },
-    keywords: ["realimentación", "sensor", "controlador", "proporcional", "PID", "error", "simulación"],
-  },
 ];
 
 const BODIES: Record<string, () => Promise<{ default: ArticleBody }>> = {
@@ -145,10 +85,6 @@ const BODIES: Record<string, () => Promise<{ default: ArticleBody }>> = {
   "fuerza-en-pendiente": () => import("./bodies/fuerza-en-pendiente"),
   "relacion-de-transmision": () => import("./bodies/relacion-de-transmision"),
   "triangulos-en-el-chasis": () => import("./bodies/triangulos-en-el-chasis"),
-  "ruedas-sin-aire": () => import("./bodies/ruedas-sin-aire"),
-  "geometria-del-giro": () => import("./bodies/geometria-del-giro"),
-  "simular-el-rover-en-codigo": () => import("./bodies/simular-el-rover-en-codigo"),
-  "lazo-de-control": () => import("./bodies/lazo-de-control"),
 };
 
 export const findArticle = (slug: string) => ARTICLES.find((article) => article.slug === slug);
