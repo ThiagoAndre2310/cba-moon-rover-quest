@@ -24,11 +24,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.16.5
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        env:
+          npm_config_include: optional
+          npm_config_optional: "true"
+        run: npm ci --include=optional
+
+      - name: Verify Lightning CSS Linux binary
+        env:
+          npm_config_include: optional
+          npm_config_optional: "true"
+        run: node -e "const css = require('lightningcss'); if (!css) throw new Error('Lightning CSS is unavailable'); console.log('Lightning CSS Linux x64 loaded')"
 
       - name: Build
         run: npm run build

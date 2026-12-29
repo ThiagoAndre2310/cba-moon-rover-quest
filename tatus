@@ -1,0 +1,27 @@
+[1mdiff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml[m
+[1mindex 89812f1..e644e2f 100644[m
+[1m--- a/.github/workflows/deploy.yml[m
+[1m+++ b/.github/workflows/deploy.yml[m
+[36m@@ -24,11 +24,20 @@[m [mjobs:[m
+       - name: Setup Node.js[m
+         uses: actions/setup-node@v4[m
+         with:[m
+[31m-          node-version: 22[m
+[32m+[m[32m          node-version: 22.16.5[m
+           cache: npm[m
+ [m
+       - name: Install dependencies[m
+[31m-        run: npm ci[m
+[32m+[m[32m        env:[m
+[32m+[m[32m          npm_config_include: optional[m
+[32m+[m[32m          npm_config_optional: "true"[m
+[32m+[m[32m        run: npm ci --include=optional[m
+[32m+[m
+[32m+[m[32m      - name: Verify Lightning CSS Linux binary[m
+[32m+[m[32m        env:[m
+[32m+[m[32m          npm_config_include: optional[m
+[32m+[m[32m          npm_config_optional: "true"[m
+[32m+[m[32m        run: node -e "const css = require('lightningcss'); if (!css) throw new Error('Lightning CSS is unavailable'); console.log('Lightning CSS Linux x64 loaded')"[m
+ [m
+       - name: Build[m
+         run: npm run build[m
