@@ -1,121 +1,141 @@
-import wheelImage from "@/assets/wheel-detail.jpg";
-import workshopImage from "@/assets/workshop-build.jpg";
-import { useParallax } from "@/hooks/use-parallax";
+import { Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
 
-import { Reveal } from "./Reveal";
+import { prefersReducedMotion, registerMotionPlugins } from "@/lib/motion";
 import { SectionLabel } from "./SectionLabel";
 
-const PILLARS = [
+const STORIES = [
   {
-    index: "A",
-    title: "Desafío de ingeniería",
-    body: "Un vehículo tripulado y sin motor, capaz de superar pendientes, cráteres y roca suelta. Cada pieza se calcula, se fabrica y se pone a prueba en el taller.",
+    number: "01",
+    title: "Misión",
+    image: "/assets/nasa/mission/mars-rover-twins-jpl.webp",
+    alt: "Modelos de ingeniería de Curiosity y Perseverance en el taller de pruebas del JPL",
+    credit: "NASA / JPL-Caltech · modelos de ingeniería de rovers",
+    lead: "Convertir la curiosidad en ingeniería práctica.",
+    body: "CBA HERC es un equipo estudiantil que prepara un vehículo rover de propulsión humana para el Human Exploration Rover Challenge. El proyecto pone en práctica la ciencia y la ingeniería mediante el diseño, la fabricación, las pruebas y la iteración.",
+    note: "Un rover convierte una pregunta en algo tangible: ¿qué podemos construir, medir, aprender y mejorar?",
   },
   {
-    index: "B",
-    title: "Educación y divulgación",
-    body: "Lo que aprendemos no se queda en el laboratorio: lo llevamos a aulas, ferias y comunidades para que más jóvenes se vean a sí mismos haciendo ciencia.",
+    number: "02",
+    title: "Visión",
+    image: "/assets/nasa/education/aerospace-wind-tunnel.webp",
+    alt: "Ala de aeronave a escala preparada para una prueba en el túnel de viento de la NASA en Langley",
+    credit: "NASA / David C. Bowman · prueba en túnel de viento",
+    lead: "Acercar la ciencia y la tecnología a todas las personas.",
+    body: "Queremos que los estudiantes vean la ciencia no solo como algo que se estudia, sino como una herramienta para plantear mejores preguntas, tomar decisiones fundamentadas y crear soluciones útiles junto con otras personas.",
+    note: "Una cultura científica más sólida comienza cuando más estudiantes pueden participar en la creación y puesta a prueba de ideas.",
+  },
+  {
+    number: "03",
+    title: "Propósito",
+    image: "/assets/nasa/shared/herc-students-rover.webp",
+    alt: "Estudiantes conducen un rover de propulsión humana sobre grava durante una prueba del HERC",
+    credit: "NASA / Charles Beason · HERC 2025",
+    lead: "Reunir a quienes construyen, aprenden y hacen preguntas.",
+    body: "El rover plantea a los estudiantes un desafío de ingeniería común: comprender el problema, diseñar una solución, probarla en el mundo real y aprender de los resultados. La colaboración convierte los intereses individuales por la ciencia, la fabricación y la tecnología en un esfuerzo de equipo.",
+    note: "El trabajo es práctico, iterativo y abierto a quienes quieran aprender haciendo.",
   },
 ];
 
+const PATHS = [
+  { to: "/educacion", label: "Centro educativo", detail: "Explora las ideas que sustentan la ingeniería.", image: "/assets/nasa/education/cadre-mini-rover-rock.webp", alt: "Un rover de desarrollo CADRE avanza sobre una roca" },
+  { to: "/equipo", label: "Nuestro equipo", detail: "Conoce a las personas y disciplinas que participan.", image: "/assets/nasa/education/cad-3d-coronagraph-system.webp", alt: "Ingenieros trabajan en un instrumento espacial junto a su modelo digital" },
+  { to: "/actividades", label: "Actividades", detail: "Conoce los talleres, las pruebas y las novedades del proyecto.", image: "/assets/nasa/education/planetary-rover-test-yard.webp", alt: "A rover engineering model drives through a simulated Mars yard" },
+] as const;
+
 export function Mission() {
-  const wheelRef = useParallax<HTMLDivElement>(0.1);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root || prefersReducedMotion()) return;
+    let disposed = false;
+    let context: gsap.Context | undefined;
+    void registerMotionPlugins().then((ready) => {
+      if (!ready || disposed || prefersReducedMotion()) return;
+      context = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>("[data-mission-story]", root).forEach((story) => {
+          const copy = story.querySelector<HTMLElement>("[data-story-copy]");
+          const image = story.querySelector<HTMLElement>("[data-story-image]");
+          if (copy) gsap.fromTo(copy, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: "power3.out", scrollTrigger: { trigger: story, start: "top 78%", once: true } });
+          if (image) gsap.fromTo(image, { clipPath: "inset(8% 8% 8% 8%)", scale: 1.035 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: story, start: "top 78%", once: true } });
+        });
+        gsap.utils.toArray<HTMLElement>("[data-mission-depth]", root).forEach((image) => {
+          gsap.to(image, { yPercent: -7, ease: "none", scrollTrigger: { trigger: image, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+        });
+      }, root);
+    });
+    return () => { disposed = true; context?.revert(); };
+  }, []);
 
   return (
-    <section id="mision" className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-44">
-      <div
-        aria-hidden="true"
-        className="absolute top-0 right-0 hidden h-[78%] w-[34%] bg-gradient-sky lg:block"
-      />
-
-      <div className="relative mx-auto grid max-w-[90rem] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
-        <div className="lg:col-span-7">
-          <Reveal>
-            <SectionLabel index="01" className="text-azure">
-              Misión
-            </SectionLabel>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <h2 className="mt-8 text-[clamp(1.875rem,3.9vw,3.5rem)] leading-[1.12] font-medium tracking-[-0.025em] text-navy">
-              Construimos un rover de propulsión humana y, en el camino,{" "}
-              <span className="text-azure">una generación que se atreve a hacer ciencia.</span>
+    <section id="mision" ref={sectionRef} className="relative overflow-hidden bg-background text-foreground">
+      <div className="relative mx-auto max-w-[90rem] px-5 pb-20 pt-24 sm:px-8 sm:pb-28 sm:pt-32 lg:px-12 lg:pb-36 lg:pt-44">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <SectionLabel index="01" className="text-azure">La misión detrás de la máquina</SectionLabel>
+            <h2 className="mt-8 max-w-5xl text-[clamp(2.4rem,6.3vw,6.1rem)] leading-[0.98] font-light tracking-[-0.045em] text-navy">
+              Construir con propósito. <span className="font-semibold">Aprender a través del desafío.</span>
             </h2>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              CBA HERC es un equipo estudiantil que se prepara para el Human Exploration Rover
-              Challenge: una competencia internacional de ingeniería en la que estudiantes diseñan
-              y conducen vehículos pensados para terrenos de otros mundos.
-            </p>
-          </Reveal>
-
-          <div className="mt-16 grid gap-10 sm:grid-cols-2 sm:gap-8 lg:mt-24">
-            {PILLARS.map((pillar, index) => (
-              <Reveal key={pillar.title} delay={index * 120}>
-                <div className="group border-t border-navy/20 pt-6">
-                  <div className="flex items-baseline justify-between">
-                    <h3 className="text-xl font-semibold tracking-tight text-navy">{pillar.title}</h3>
-                    <span className="font-mono text-xs text-azure">{pillar.index}</span>
-                  </div>
-                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">
-                    {pillar.body}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
           </div>
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground lg:col-span-4 lg:pb-2">
+            CBA HERC es un proyecto estudiantil centrado en un vehículo rover de propulsión humana, la ingeniería práctica y el aprendizaje de las ciencias.
+          </p>
         </div>
 
-        <div className="relative lg:col-span-5 lg:col-start-8 lg:pl-8">
-          <div className="relative mx-auto max-w-md pb-20 pl-12 sm:pl-16 lg:mx-0 lg:mt-10 lg:max-w-none">
-            <Reveal variant="clip">
-              <figure className="group relative overflow-hidden rounded-tl-[4.5rem] rounded-br-[4.5rem] shadow-float">
-                <img
-                  src={workshopImage}
-                  alt="Dos estudiantes ajustan el chasis de aluminio del rover en el taller"
-                  loading="lazy"
-                  width={1152}
-                  height={1440}
-                  className="aspect-4/5 w-full object-cover transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-navy/55 via-transparent to-transparent" />
-                <figcaption className="eyebrow absolute right-6 bottom-6 text-primary-foreground/90">
-                  Fig. 01 — Ensamble de chasis
-                </figcaption>
-              </figure>
-            </Reveal>
-
-            <div className="absolute bottom-0 left-0 w-36 sm:w-44" aria-hidden="false">
-              <div ref={wheelRef} className="will-change-transform">
-                <Reveal variant="left" delay={250}>
-                  <div className="overflow-hidden rounded-full shadow-float ring-[6px] ring-background">
-                    <img
-                      src={wheelImage}
-                      alt="Detalle de una rueda de malla metálica fabricada por el equipo"
-                      loading="lazy"
-                      width={1152}
-                      height={1440}
-                      className="aspect-square w-full scale-125 object-cover"
-                    />
-                  </div>
-                </Reveal>
+        <div className="mt-16 space-y-20 sm:mt-24 sm:space-y-28 lg:mt-32 lg:space-y-40">
+          {STORIES.map((story, index) => (
+            <article key={story.number} data-mission-story className={`grid items-center gap-9 lg:grid-cols-12 lg:gap-12 ${index % 2 ? "" : ""}`}>
+              <div data-story-copy className={`relative z-10 lg:col-span-5 ${index % 2 ? "lg:col-start-8 lg:row-start-1" : ""}`}>
+                <p className="eyebrow text-azure">{story.number} / {story.title}</p>
+                <h3 className="mt-5 text-[clamp(2.25rem,4vw,4.25rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-navy">{story.lead}</h3>
+                <p className="mt-6 max-w-xl text-base leading-[1.8] text-muted-foreground sm:text-lg">{story.body}</p>
+                <p className="mt-7 max-w-lg border-l border-azure/50 pl-4 text-sm leading-relaxed text-navy/75">{story.note}</p>
               </div>
-            </div>
+              <figure className={`relative lg:col-span-7 ${index % 2 ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-6"}`}>
+                <div className="relative overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] bg-sky shadow-float sm:rounded-tl-[5rem]">
+                  <img data-story-image data-mission-depth src={story.image} alt={story.alt} width={1500} height={1000} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[5/4]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />
+                  <figcaption className="eyebrow absolute bottom-5 left-5 text-[0.55rem] text-white drop-shadow sm:bottom-7 sm:left-7">{story.credit}</figcaption>
+                </div>
+                <span aria-hidden="true" className={`absolute -z-10 hidden h-[70%] w-[45%] bg-gradient-sky lg:block ${index % 2 ? "-right-8 -top-8" : "-bottom-8 -left-8"}`} />
+              </figure>
+            </article>
+          ))}
+        </div>
+        <p className="mt-20 max-w-4xl border-t border-navy/15 pt-5 text-xs leading-relaxed text-muted-foreground sm:mt-28">
+          La información del proyecto se basa en el contenido disponible en este sitio. Las imágenes de la NASA conservan el crédito de origen; CBA HERC es independiente y su uso no implica patrocinio ni respaldo de la NASA.
+        </p>
+      </div>
 
-            {/* Technical callout */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 120 120"
-              fill="none"
-              className="absolute -top-8 right-0 hidden size-28 text-azure sm:block lg:-right-6"
-            >
-              <circle cx="60" cy="60" r="44" stroke="currentColor" strokeOpacity="0.5" strokeDasharray="3 6" />
-              <path d="M60 4v24M60 92v24M4 60h24M92 60h24" stroke="currentColor" strokeOpacity="0.6" />
-              <circle cx="60" cy="60" r="3" fill="currentColor" />
-            </svg>
+      <div className="relative isolate overflow-hidden bg-ink py-20 text-primary-foreground sm:py-28 lg:py-36">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <img data-mission-depth src="/assets/nasa/shared/mars-yard-rover-mobility-test.webp" alt="" loading="lazy" width={1500} height={1000} className="absolute inset-0 size-full scale-110 object-cover opacity-25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
+        </div>
+        <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
+          <SectionLabel index="02" className="text-glow">Seguir explorando</SectionLabel>
+          <h2 className="mt-7 max-w-4xl text-[clamp(2.4rem,5vw,5rem)] leading-[1] font-light tracking-[-0.04em]">
+            Un proyecto. <span className="font-semibold">Muchas formas de participar.</span>
+          </h2>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PATHS.map((path, index) => (
+              <Link key={path.to} to={path.to} className="group overflow-hidden rounded-tl-[2rem] rounded-br-[2rem] border border-primary-foreground/20 bg-ink/45 transition-colors hover:border-glow/70 focus-visible:outline-2 focus-visible:outline-glow">
+                <div className="relative overflow-hidden">
+                  <img src={path.image} alt={path.alt} loading="lazy" width={1500} height={1000} className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/75 to-transparent" />
+                  <span className="eyebrow absolute bottom-4 left-5 text-primary-foreground/90">0{index + 1} / 03</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 p-5 sm:p-6">
+                  <span><span className="block text-xl font-semibold tracking-tight">{path.label}</span><span className="mt-2 block text-sm leading-relaxed text-primary-foreground/65">{path.detail}</span></span>
+                  <ArrowUpRight className="size-5 shrink-0 text-glow transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            ))}
           </div>
+          <a href="#inicio" className="mt-10 inline-flex items-center gap-3 text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground"><ArrowDown className="size-4 rotate-180" />Volver al inicio</a>
         </div>
       </div>
     </section>

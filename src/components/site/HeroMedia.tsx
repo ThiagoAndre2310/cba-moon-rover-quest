@@ -1,9 +1,7 @@
 import type { RefObject } from "react";
 
-import loopVideo from "@/assets/rover-terreno-loop.mp4.asset.json";
-
 const ALT =
-  "Estudiantes conducen un rover de propulsión humana sobre un terreno rocoso al anochecer";
+  "Participantes conducen un rover de propulsión humana por el circuito pedregoso de NASA HERC";
 
 type HeroMediaProps = {
   poster: string;
@@ -26,6 +24,7 @@ export function HeroMedia({ poster, videoRef, playing, onPlayingChange }: HeroMe
       />
       <video
         ref={videoRef}
+        poster={poster}
         muted
         loop
         playsInline
@@ -39,7 +38,6 @@ export function HeroMedia({ poster, videoRef, playing, onPlayingChange }: HeroMe
           (playing ? "opacity-100" : "opacity-0")
         }
       >
-        <source src={loopVideo.url} type="video/mp4" />
       </video>
     </>
   );

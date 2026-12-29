@@ -1,17 +1,20 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-import heroImage from "@/assets/hero-rover.jpg";
 import { useParallax } from "@/hooks/use-parallax";
 
 import { ActionLink } from "./ActionLink";
 import { HeroMedia } from "./HeroMedia";
 
+const heroImage = "/assets/nasa/shared/herc-students-rover.webp";
+const desktopVideo = "/assets/nasa/mission/herc-2024-preview.mp4";
+const mobileVideo = "/assets/nasa/mission/herc-2024-mobile.mp4";
+
 const FACTS = [
-  { value: "Propulsión humana", label: "Energía" },
-  { value: "Hecho por estudiantes", label: "Origen" },
-  { value: "Terreno de otro mundo", label: "Desafío" },
-  { value: "Ciencia abierta", label: "Propósito" },
+  { value: "De propulsión humana", label: "Movilidad" },
+  { value: "Liderado por estudiantes", label: "Proyecto" },
+  { value: "Terreno planetario", label: "Desafío" },
+  { value: "Aprender haciendo", label: "Enfoque" },
 ];
 
 const delay = (ms: number) => ({ "--line-delay": `${ms}ms` }) as CSSProperties;
@@ -24,8 +27,32 @@ export function Hero() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    video.play().catch(() => undefined);
+
+    const viewport = window.matchMedia("(max-width: 767px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncVideo = () => {
+      const source = viewport.matches ? mobileVideo : desktopVideo;
+      if (video.getAttribute("src") !== source) {
+        video.pause();
+        video.src = source;
+        video.load();
+      }
+
+      if (reducedMotion.matches) {
+        video.pause();
+        return;
+      }
+
+      video.play().catch(() => undefined);
+    };
+
+    syncVideo();
+    viewport.addEventListener("change", syncVideo);
+    reducedMotion.addEventListener("change", syncVideo);
+    return () => {
+      viewport.removeEventListener("change", syncVideo);
+      reducedMotion.removeEventListener("change", syncVideo);
+    };
   }, []);
 
   const toggleVideo = () => {
@@ -91,12 +118,12 @@ export function Hero() {
                 <span className="absolute size-2 rounded-full bg-glow motion-safe:animate-[ping-soft_2.4s_ease-out_infinite]" />
                 <span className="size-1.5 rounded-full bg-glow" />
               </span>
-              Equipo estudiantil · Human Exploration Rover Challenge
+              Proyecto estudiantil de ingeniería · Human Exploration Rover Desafío
             </p>
 
             <h1 className="mt-7 text-[clamp(2.75rem,7.2vw,7rem)] leading-[0.94] tracking-[-0.035em]">
               <span className="line-mask" style={delay(200)}>
-                <span className="font-light">Ingeniería que</span>
+                <span className="font-light">Ingeniería</span>
               </span>
               <span className="line-mask" style={delay(320)}>
                 <span className="font-semibold">aprende a</span>
@@ -109,16 +136,16 @@ export function Hero() {
 
           <div className="fade-in lg:col-span-3 lg:pb-4" style={delay(800)}>
             <p className="max-w-sm text-base leading-relaxed text-primary-foreground/80 lg:text-[0.9375rem]">
-              Diseñamos, fabricamos y pilotamos un rover de propulsión humana. Y convertimos cada
-              prototipo en una clase abierta de ciencia.
+              Diseñamos y ponemos a prueba un rover de propulsión humana para el Human Exploration Rover Desafío,
+              que convierte la ingeniería práctica en una forma de aprender ciencia.
             </p>
           </div>
         </div>
 
         <div className="fade-in mt-10 flex flex-wrap items-center gap-4" style={delay(950)}>
-          <ActionLink href="#rover">Conoce el rover</ActionLink>
+          <ActionLink href="#mision">Conoce nuestra misión</ActionLink>
           <ActionLink to="/educacion" tone="outline">
-            Hub Educativo STEM
+            Explora el Centro educativo
           </ActionLink>
           <button
             type="button"

@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { useParallax } from "@/hooks/use-parallax";
+
 import { SectionLabel } from "./SectionLabel";
 
 type PageHeroProps = {
@@ -31,6 +33,8 @@ export function PageHero({
   caption,
   children,
 }: PageHeroProps) {
+  const imageRef = useParallax<HTMLDivElement>(0.045);
+
   return (
     <section className="relative isolate overflow-hidden bg-gradient-deep text-primary-foreground">
       <div aria-hidden="true" className="blueprint-grid absolute inset-0 -z-10" />
@@ -85,14 +89,16 @@ export function PageHero({
             <circle cx="60" cy="60" r="3" fill="currentColor" />
           </svg>
           <figure className="group relative -mx-5 overflow-hidden rounded-tl-[4.5rem] sm:-mx-8 lg:mx-0 lg:-mr-12 min-[90rem]:-mr-[calc((100vw_-_90rem)/2_+_3rem)]">
-            <img
-              src={image}
-              alt={imageAlt}
-              fetchPriority="high"
-              width={imageWidth}
-              height={imageHeight}
-              className="aspect-3/2 w-full object-cover transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.04] lg:aspect-5/6"
-            />
+            <div ref={imageRef} className="will-change-transform">
+              <img
+                src={image}
+                alt={imageAlt}
+                fetchPriority="high"
+                width={imageWidth}
+                height={imageHeight}
+                className="aspect-3/2 w-full object-cover transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.04] lg:aspect-5/6"
+              />
+            </div>
             <div className="absolute inset-0 bg-linear-to-t from-ink/70 via-transparent to-transparent" />
             <figcaption className="eyebrow absolute bottom-5 left-6 text-primary-foreground/90 sm:left-8">
               {caption}

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useMatchRoute } from "@tanstack/react-router";
 
 import fieldImage from "@/assets/field-test.jpg";
 import { ActionLink } from "@/components/site/ActionLink";
@@ -23,10 +23,13 @@ export const Route = createFileRoute("/actividades")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: ActivitiesPage,
+  component: ActividadesPage,
 });
 
-function ActivitiesPage() {
+function ActividadesPage() {
+  const matchRoute = useMatchRoute();
+  if (matchRoute({ to: "/actividades/$slug", fuzzy: false })) return <Outlet />;
+
   return (
     <>
       <PageHero

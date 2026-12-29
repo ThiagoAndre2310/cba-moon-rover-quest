@@ -11,7 +11,7 @@ export const mailto = (subject: string) =>
 /** The site's four pages, in menu order. */
 export const NAV_ITEMS = [
   { to: "/", label: "Misión", title: "Inicio · Nuestra misión" },
-  { to: "/educacion", label: "Hub STEM", title: "Hub Educativo STEM" },
-  { to: "/equipo", label: "Equipo", title: "Nuestro equipo" },
+  { to: "/educacion", label: "Centro educativo", title: "Centro educativo STEM" },
+  { to: "/equipo", label: "Nuestro equipo", title: "Nuestro equipo" },
   { to: "/actividades", label: "Actividades", title: "Actividades y eventos" },
 ] as const;

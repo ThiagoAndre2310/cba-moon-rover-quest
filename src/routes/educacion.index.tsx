@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import hubImage from "@/assets/stem-hub.jpg";
 import { ActionLink } from "@/components/site/ActionLink";
 import { CallToAction } from "@/components/site/CallToAction";
 import { LearningTracks } from "@/components/site/LearningTracks";
@@ -8,9 +7,10 @@ import { Outreach } from "@/components/site/Outreach";
 import { PageHero } from "@/components/site/PageHero";
 import { Resources } from "@/components/site/Resources";
 
-const TITLE = "Hub Educativo STEM — CBA HERC";
+const TITLE = "Centro educativo — CBA HERC";
+const hubImage = "/assets/nasa/education/cadre-mini-rover-rock.webp";
 const DESCRIPTION =
-  "Talleres, rutas de aprendizaje y recursos de ciencia e ingeniería que nacen del rover de CBA HERC, para escuelas, docentes y estudiantes.";
+  "Explora la ingeniería aeroespacial, la robótica, la física y las ciencias planetarias mediante diez artículos de CBA HERC.";
 
 export const Route = createFileRoute("/educacion/")({
   head: () => ({
@@ -31,35 +31,35 @@ function EducationPage() {
     <>
       <PageHero
         index="02"
-        label="Hub Educativo STEM"
+        label="CBA HERC · Centro educativo"
         lines={[
-          <span className="font-light">Un rover</span>,
-          <span className="font-semibold">convertido</span>,
-          <span className="font-semibold text-glow">en aula.</span>,
+          <span className="font-light">Ingeniería</span>,
+          <span className="font-semibold">comienza con</span>,
+          <span className="font-semibold text-glow">una pregunta.</span>,
         ]}
-        intro="Cada pieza del vehículo es una excusa para aprender mecánica, diseño y física. Aquí reunimos los programas, las rutas de aprendizaje y los recursos que el equipo comparte."
+        intro="Descubre la ciencia y la ingeniería detrás de la exploración. Lee artículos prácticos sobre vuelo, movilidad de rovers, robótica, materiales y misiones espaciales."
         image={hubImage}
-        imageAlt="Manos de estudiantes arman un mecanismo de engranajes sobre una mesa de trabajo, junto a bocetos de un rover"
+        imageAlt="Un rover de desarrollo CADRE supera una roca durante una prueba de movilidad y autonomía"
         imageWidth={1152}
         imageHeight={1440}
-        caption="Fig. 01 — Aprender armando"
+        caption="NASA/JPL-Caltech · CADRE rover test"
       >
-        <ActionLink href="#programas">Ver programas</ActionLink>
+        <ActionLink href="#rutas">Explorar la biblioteca</ActionLink>
         <ActionLink href="#rutas" tone="outline">
-          Rutas de aprendizaje
+          Ver los 10 artículos
         </ActionLink>
       </PageHero>
       <Outreach />
       <LearningTracks />
       <Resources />
       <CallToAction
-        eyebrow="Lleva el rover a tu aula"
+        eyebrow="Lleva la ingeniería de rovers a tu aula"
         title={
           <>
-            Un taller empieza <span className="font-semibold">con un mensaje.</span>
+            El aprendizaje comienza <span className="font-semibold">with una pregunta.</span>
           </>
         }
-        body="Cuéntanos de tu escuela, tu grupo o tu evento y coordinamos juntos la actividad que mejor encaje."
+        body="Cuéntanos sobre tu colegio, grupo o evento y coordinaremos una actividad adecuada."
         actions={[
           { label: "Solicitar un taller", subject: "Quiero solicitar un taller" },
           { label: "Proponer una charla", subject: "Quiero proponer una charla" },

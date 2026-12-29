@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 import teamImage from "@/assets/team-table.jpg";
 import { ActionLink } from "@/components/site/ActionLink";
-import { CallToAction } from "@/components/site/CallToAction";
 import { Disciplines } from "@/components/site/Disciplines";
 import { PageHero } from "@/components/site/PageHero";
 import { Roster } from "@/components/site/Roster";
 import { Supporters } from "@/components/site/Supporters";
+import { Reveal } from "@/components/site/Reveal";
+import { SectionLabel } from "@/components/site/SectionLabel";
 
 const TITLE = "Nuestro equipo — CBA HERC";
-const DESCRIPTION =
-  "Las áreas, las personas y los aliados detrás del rover de CBA HERC, y cómo sumarte al equipo estudiantil.";
+const DESCRIPTION = "Conoce a estudiantes que aportan al proyecto CBA HERC sus intereses en ciencia, ingeniería y comunicación.";
 
 export const Route = createFileRoute("/equipo")({
   head: () => ({
@@ -31,40 +33,39 @@ function TeamPage() {
     <>
       <PageHero
         index="03"
-        label="Nuestro equipo"
+        label="CBA HERC · Nuestro equipo"
         lines={[
-          <span className="font-light">Personas que</span>,
-          <span className="font-semibold">construyen lo</span>,
-          <span className="font-semibold text-glow">que imaginan.</span>,
+          <span className="font-light">Distintas perspectivas.</span>,
+          <span className="font-semibold">Un mismo impulso.</span>,
+          <span className="font-semibold text-glow">Un proyecto.</span>,
         ]}
-        intro="CBA HERC es un equipo estudiantil: quienes diseñan, fabrican, prueban y comunican el rover aprenden haciéndolo, hombro a hombro."
+        intro="Un equipo estudiantil reúne intereses en ciencia, tecnología, ingeniería y comunicación, junto con el aprendizaje práctico."
         image={teamImage}
-        imageAlt="Vista cenital de una mesa de taller con planos del rover, piezas de aluminio y varias manos señalando el diseño"
+        imageAlt="Vista cenital de una mesa de taller con planos de diseño, piezas de aluminio y estudiantes revisando el trabajo"
         imageWidth={1152}
         imageHeight={1440}
-        caption="Fig. 01 — Mesa de diseño"
+        caption="Un espacio de trabajo de ingeniería compartido"
       >
-        <ActionLink href="#contacto">Quiero sumarme</ActionLink>
+        <ActionLink href="#integrantes">Conoce al equipo</ActionLink>
         <ActionLink href="#disciplinas" tone="outline">
-          Áreas de trabajo
+          Cómo trabajamos
         </ActionLink>
       </PageHero>
       <Roster />
       <Disciplines />
       <Supporters />
-      <CallToAction
-        eyebrow="Convocatoria"
-        title={
-          <>
-            Hay un lugar en el taller <span className="font-semibold">con tu nombre.</span>
-          </>
-        }
-        body="No hace falta experiencia previa: buscamos curiosidad, constancia y ganas de trabajar en equipo."
-        actions={[
-          { label: "Sumarme al equipo", subject: "Quiero sumarme al equipo" },
-          { label: "Apoyar el proyecto", subject: "Quiero apoyar el proyecto" },
-        ]}
-      />
+      <section className="relative isolate overflow-hidden bg-ink py-20 text-primary-foreground sm:py-28 lg:py-36">
+        <img src="/assets/nasa/shared/mars-yard-rover-mobility-test.webp" alt="" loading="lazy" width={1500} height={1000} className="absolute inset-0 -z-20 size-full object-cover opacity-25" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
+        <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
+          <Reveal><SectionLabel index="04" className="text-glow">Propósito compartido</SectionLabel></Reveal>
+          <Reveal delay={80}><h2 className="mt-7 max-w-4xl text-[clamp(2.4rem,5vw,5rem)] leading-none font-light tracking-[-0.04em]">Seguir preguntando. Seguir construyendo. <span className="font-semibold">Seguir aprendiendo en equipo.</span></h2></Reveal>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link to="/" hash="mision" className="group inline-flex h-12 items-center gap-3 rounded-full bg-primary-foreground px-5 text-sm font-medium text-navy transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-glow">Nuestra misión <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
+            <Link to="/actividades" className="group inline-flex h-12 items-center gap-3 rounded-full px-5 text-sm font-medium text-primary-foreground ring-1 ring-inset ring-primary-foreground/40 transition-colors hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-glow">Explorar actividades <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

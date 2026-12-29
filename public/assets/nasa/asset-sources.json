@@ -1,0 +1,119 @@
+{
+  "retrievedOn": "2026-12-28",
+  "usageNote": "NASA media is used for informational and educational context. NASA is acknowledged as the source; CBA HERC is independent and this use does not imply NASA sponsorship or endorsement. Review NASA media guidance for identifiable people and any third-party notice before republishing.",
+  "usageGuidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "optimization": {
+    "images": "NASA Images API ~large.jpg derivatives converted to WebP at quality 80 and resized to 1500 px wide with sharp-cli.",
+    "videos": "NASA-provided ~preview.mp4 and ~mobile.mp4 encodes; the matching file is selected by viewport size. The poster image remains visible when video is unsupported, blocked, or reduced motion is preferred."
+  },
+  "assets": [
+    {
+      "files": ["/assets/nasa/shared/herc-students-rover.webp"],
+      "sourceId": "NASA_CharlesBeason_9404",
+      "title": "2025 Human Exploration Rover Challenge",
+      "credit": "NASA / Charles Beason",
+      "source": "https://images.nasa.gov/details/NASA_CharlesBeason_9404",
+      "uses": ["Home hero poster", "Educational topic: physics of motion and traction"]
+    },
+    {
+      "files": ["/assets/nasa/mission/mars-rover-twins-jpl.webp"],
+      "sourceId": "PIA24525",
+      "title": "Twin Rover Twins",
+      "credit": "NASA / JPL-Caltech",
+      "source": "https://images.nasa.gov/details/PIA24525",
+      "uses": ["Our Mission section"]
+    },
+    {
+      "files": ["/assets/nasa/shared/mars-yard-rover-mobility-test.webp"],
+      "sourceId": "PIA23498",
+      "title": "Mars 2020 Makes Tracks for the Red Planet in the Mars Yard",
+      "credit": "NASA / JPL-Caltech",
+      "source": "https://images.nasa.gov/details/PIA23498",
+      "uses": ["Our Mission detail image", "Educational topic: design and prototyping"]
+    },
+    {
+      "files": ["/assets/nasa/education/cadre-mini-rover-rock.webp"],
+      "sourceId": "PIA25667",
+      "title": "CADRE Mini Rover Drives Over a Rock",
+      "credit": "NASA / JPL-Caltech",
+      "source": "https://images.nasa.gov/details/PIA25667",
+      "uses": ["Educational Hub hero"]
+    },
+    {
+      "files": ["/assets/nasa/education/aerospace-wind-tunnel.webp"],
+      "sourceId": "LRC-2025-OCIO_P-01224",
+      "title": "NASA Tests Advanced Air Mobility Aircraft Wing in Langley Wind Tunnel",
+      "credit": "NASA / David C. Bowman",
+      "source": "https://images.nasa.gov/details/LRC-2025-OCIO_P-01224",
+      "uses": ["Educational topic: aerospace engineering"]
+    },
+    {
+      "files": ["/assets/nasa/education/planetary-rover-test-yard.webp"],
+      "sourceId": "PIA23966",
+      "title": "Perseverance Twin Drives Into the Mars Yard",
+      "credit": "NASA / JPL-Caltech",
+      "source": "https://images.nasa.gov/details/PIA23966",
+      "uses": ["Educational topic: planetary rovers"]
+    },
+    {
+      "files": ["/assets/nasa/education/viper-mobility-platform.webp"],
+      "sourceId": "GRC-2019-C-09932",
+      "title": "Virtual Intelligent Planetary Exploration Rover, VIPER Mobility Platform Testing",
+      "credit": "NASA / Glenn Research Center / Bridget Caswell",
+      "source": "https://images.nasa.gov/details/GRC-2019-C-09932",
+      "uses": ["Educational topic: mechanical engineering"]
+    },
+    {
+      "files": ["/assets/nasa/education/cadre-autonomy-test.webp"],
+      "sourceId": "PIA25665",
+      "title": "CADRE Rover Testing in JPL's Mars Yard",
+      "credit": "NASA / JPL-Caltech",
+      "source": "https://images.nasa.gov/details/PIA25665",
+      "uses": ["Educational topic: robotics and autonomy"]
+    },
+    {
+      "files": ["/assets/nasa/education/cad-3d-coronagraph-system.webp"],
+      "sourceId": "PIA25435",
+      "title": "Engineers Assemble Electronics Layer on Roman Coronagraph Instrument",
+      "credit": "NASA / JPL-Caltech",
+      "source": "https://images.nasa.gov/details/PIA25435",
+      "uses": ["Educational topic: CAD and 3D modeling"]
+    },
+    {
+      "files": ["/assets/nasa/education/rover-motor-controller.webp"],
+      "sourceId": "PIA23194",
+      "title": "Rover Getting Set to Motor",
+      "credit": "NASA / JPL-Caltech",
+      "source": "https://images.nasa.gov/details/PIA23194",
+      "uses": ["Educational topic: electronics and embedded systems"]
+    },
+    {
+      "files": ["/assets/nasa/education/astrobee-autonomous-robots.webp"],
+      "sourceId": "iss073e0098590",
+      "title": "A pair of Astrobee robotic free-flyers are pictured inside the Kibo laboratory module",
+      "credit": "NASA / Johnson Space Center",
+      "source": "https://images.nasa.gov/details/iss073e0098590",
+      "uses": ["Educational topic: artificial intelligence in robotics"]
+    },
+    {
+      "files": ["/assets/nasa/education/artemis-lunar-crater.webp"],
+      "sourceId": "art002e009282",
+      "title": "Shadows Across Vavilov Crater",
+      "credit": "NASA / Artemis II",
+      "source": "https://images.nasa.gov/details/art002e009282",
+      "uses": ["Educational topic: space exploration"]
+    },
+    {
+      "files": [
+        "/assets/nasa/mission/herc-2024-preview.mp4",
+        "/assets/nasa/mission/herc-2024-mobile.mp4"
+      ],
+      "sourceId": "MSFC_20240420_HERC",
+      "title": "NASA Human Exploration Rover Challenge, April 2024",
+      "credit": "NASA / Michael DeMocker",
+      "source": "https://images.nasa.gov/details/MSFC_20240420_HERC",
+      "sourceVariants": ["~preview.mp4", "~mobile.mp4"],
+      "uses": ["Home hero video"]
+    }
+  ]
+}

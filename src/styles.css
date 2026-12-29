@@ -234,39 +234,9 @@
   -webkit-text-stroke: 1px color-mix(in oklab, var(--glow) 28%, transparent);
 }
 
-/* Scroll reveal */
+/* Reveal elements stay visible by default; GSAP adds motion after mount. */
 .reveal {
-  opacity: 0;
-  transition:
-    opacity 0.9s var(--ease-out-expo),
-    transform 1.1s var(--ease-out-expo);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-.reveal[data-variant="up"] {
-  transform: translate3d(0, 2rem, 0);
-}
-.reveal[data-variant="left"] {
-  transform: translate3d(-2.5rem, 0, 0);
-}
-.reveal[data-variant="right"] {
-  transform: translate3d(2.5rem, 0, 0);
-}
-/* The clip runs on the child: a fully clipped element never reports as in view. */
-.reveal[data-variant="clip"] {
-  opacity: 1;
-}
-.reveal[data-variant="clip"] > * {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.3s var(--ease-out-expo);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal[data-visible="true"] {
-  opacity: 1;
-  transform: none;
-}
-.reveal[data-variant="clip"][data-visible="true"] > * {
-  clip-path: inset(0 0 0 0);
+  position: relative;
 }
 
 /* Hero headline lines rise from a mask */
@@ -361,6 +331,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .education-article-motion *,
+  .education-article-motion *::before,
+  .education-article-motion *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -384,6 +373,12 @@
   .orbit-slow,
   .orbit-mid {
     animation: none;
+  }
+  [class*="hover:-translate"],
+  [class*="hover:scale-"],
+  .group:hover img,
+  .group:focus-within img {
+    transform: none !important;
   }
   .draw-path {
     stroke-dashoffset: 0;

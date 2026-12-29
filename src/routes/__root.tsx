@@ -4,16 +4,36 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useRef } from "react";
+import { gsap } from "gsap";
 
 import appCss from "../styles.css?url";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { prefersReducedMotion } from "../lib/motion";
+
+function RouteMotion({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!content || prefersReducedMotion()) return;
+    const context = gsap.context(() => {
+      gsap.fromTo(content, { autoAlpha: 0.82, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out", clearProps: "transform,opacity,visibility" });
+    }, content);
+    return () => context.revert();
+  }, [pathname]);
+
+  return <div ref={contentRef} className="route-motion">{children}</div>;
+}
 
 function NotFoundComponent() {
   return (
@@ -143,7 +163,7 @@ function RootComponent() {
       </a>
       <SiteHeader />
       <main id="contenido">
-        <Outlet />
+        <RouteMotion><Outlet /></RouteMotion>
       </main>
       <SiteFooter />
     </QueryClientProvider>
