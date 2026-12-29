@@ -6,9 +6,11 @@ import { LearningTracks } from "@/components/site/LearningTracks";
 import { Outreach } from "@/components/site/Outreach";
 import { PageHero } from "@/components/site/PageHero";
 import { Resources } from "@/components/site/Resources";
+import { withBaseUrl } from "@/lib/base-url";
+
+const hubImage = withBaseUrl("/assets/nasa/education/cadre-mini-rover-rock.webp");
 
 const TITLE = "Centro educativo — CBA HERC";
-const hubImage = "/assets/nasa/education/cadre-mini-rover-rock.webp";
 const DESCRIPTION =
   "Explora la ingeniería aeroespacial, la robótica, la física y las ciencias planetarias mediante diez artículos de CBA HERC.";
 

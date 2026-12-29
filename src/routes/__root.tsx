@@ -18,6 +18,7 @@ import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { prefersReducedMotion } from "../lib/motion";
+import { withBaseUrl } from "../lib/base-url";
 
 function RouteMotion({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -87,7 +88,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Reintentar
           </button>
           <a
-            href="/"
+            href={withBaseUrl("/")}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Volver al inicio
@@ -120,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: withBaseUrl("/favicon.svg"), type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

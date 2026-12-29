@@ -2,13 +2,14 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { useParallax } from "@/hooks/use-parallax";
+import { withBaseUrl } from "@/lib/base-url";
 
 import { ActionLink } from "./ActionLink";
 import { HeroMedia } from "./HeroMedia";
 
-const heroImage = "/assets/nasa/shared/herc-students-rover.webp";
-const desktopVideo = "/assets/nasa/mission/herc-2024-preview.mp4";
-const mobileVideo = "/assets/nasa/mission/herc-2024-mobile.mp4";
+const heroImage = withBaseUrl("/assets/nasa/shared/herc-students-rover.webp");
+const desktopVideo = withBaseUrl("/assets/nasa/mission/herc-2024-preview.mp4");
+const mobileVideo = withBaseUrl("/assets/nasa/mission/herc-2024-mobile.mp4");
 
 const FACTS = [
   { value: "De propulsión humana", label: "Movilidad" },

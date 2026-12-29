@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import teamImage from "@/assets/team-table.jpg";
+import { withBaseUrl } from "@/lib/base-url";
 import { ActionLink } from "@/components/site/ActionLink";
 import { Disciplines } from "@/components/site/Disciplines";
 import { PageHero } from "@/components/site/PageHero";
@@ -55,7 +56,7 @@ function TeamPage() {
       <Disciplines />
       <Supporters />
       <section className="relative isolate overflow-hidden bg-ink py-20 text-primary-foreground sm:py-28 lg:py-36">
-        <img src="/assets/nasa/shared/mars-yard-rover-mobility-test.webp" alt="" loading="lazy" width={1500} height={1000} className="absolute inset-0 -z-20 size-full object-cover opacity-25" />
+        <img src={withBaseUrl("/assets/nasa/shared/mars-yard-rover-mobility-test.webp")} alt="" loading="lazy" width={1500} height={1000} className="absolute inset-0 -z-20 size-full object-cover opacity-25" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
         <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
           <Reveal><SectionLabel index="04" className="text-glow">Propósito compartido</SectionLabel></Reveal>

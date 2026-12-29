@@ -1,4 +1,5 @@
 import outreachImage from "@/assets/outreach-stem.jpg";
+import { withBaseUrl } from "@/lib/base-url";
 
 /**
  * Content the team supplies. Every list starts empty on purpose: the pages show a
@@ -152,7 +153,7 @@ export const EVENTS: ActivityEvent[] = [
     highlights: ["Stands interactivos y STEM Talks", "Talleres prácticos de diseño de puentes y lógica", "Observación solar guiada", "Participación de universidades y clubes de ciencia"],
     access: "Abierta al público y gratuita.",
     registration: "Registro recomendado para reservar cupo en los talleres; no se proporcionó un enlace de inscripción.",
-    image: "/assets/nasa/education/aerospace-wind-tunnel.webp",
+    image: withBaseUrl("/assets/nasa/education/aerospace-wind-tunnel.webp"),
     imageAlt: "Ala de aeronave a escala preparada para una prueba en túnel de viento; imagen referencial para la Feria STEM.",
     verificationNote: "La información compartida menciona el 11 y el 18 de febrero, y una FAQ todavía dice 2026. La fecha y el año quedan por confirmar hasta unificar esos datos.",
   },
@@ -169,14 +170,14 @@ export const EVENTS: ActivityEvent[] = [
     highlights: ["Inauguración a las 14:30", "Primer recorrido: 15:15–17:45", "Break: 17:45", "Segundo recorrido: 18:45–20:45", "El cronograma indica cierre a las 21:00; confirmar la hora final"],
     access: "Actividad gratuita para estudiantes de secundaria; cupos limitados.",
     registration: "Registro previo obligatorio; no se proporcionó un enlace de inscripción.",
-    image: "/assets/nasa/shared/herc-students-rover.webp",
+    image: withBaseUrl("/assets/nasa/shared/herc-students-rover.webp"),
     imageAlt: "Estudiantes conducen un rover de propulsión humana por un circuito; imagen referencial para una experiencia educativa STEM.",
   },
-  cinemaTalk("talks-cine-stem-world-2027", "STEM World", "2027-01-20", "/assets/nasa/shared/herc-students-rover.webp"),
-  cinemaTalk("talks-cine-tecnologia-2027", "Tecnología", "2027-01-27", "/assets/nasa/education/cadre-autonomy-test.webp"),
+  cinemaTalk("talks-cine-stem-world-2027", "STEM World", "2027-01-20", withBaseUrl("/assets/nasa/shared/herc-students-rover.webp")),
+  cinemaTalk("talks-cine-tecnologia-2027", "Tecnología", "2027-01-27", withBaseUrl("/assets/nasa/education/cadre-autonomy-test.webp")),
   cinemaTalk("talks-cine-bioquimica-2027", "Bioquímica", "2027-02-04", outreachImage),
-  cinemaTalk("talks-cine-fisica-ciencia-2027", "Física y Ciencia", "2027-02-12", "/assets/nasa/education/aerospace-wind-tunnel.webp"),
-  cinemaTalk("talks-cine-matematica-2027", "Matemática", "2027-02-15", "/assets/nasa/education/cad-3d-coronagraph-system.webp"),
+  cinemaTalk("talks-cine-fisica-ciencia-2027", "Física y Ciencia", "2027-02-12", withBaseUrl("/assets/nasa/education/aerospace-wind-tunnel.webp")),
+  cinemaTalk("talks-cine-matematica-2027", "Matemática", "2027-02-15", withBaseUrl("/assets/nasa/education/cad-3d-coronagraph-system.webp")),
   schoolTalk({
     slug: "talks-colegio-saint-patrick-2026",
     title: "TALKS en colegios · Matemáticas: más allá de los números",
@@ -210,7 +211,7 @@ export const EVENTS: ActivityEvent[] = [
     summary: "Sesión escolar de divulgación sobre inteligencia artificial y Chat GPT.",
     description: "La modalidad TALKS en Colegios se coordina con cada institución y no está abierta al público general.",
     highlights: ["Tema: Más allá de Chat GPT", "Actividad coordinada con el colegio"],
-    image: "/assets/nasa/education/cadre-autonomy-test.webp",
+    image: withBaseUrl("/assets/nasa/education/cadre-autonomy-test.webp"),
     imageAlt: "Rover de investigación durante una prueba de autonomía; imagen referencial para una charla sobre inteligencia artificial.",
   }),
   schoolTalk({
@@ -222,7 +223,7 @@ export const EVENTS: ActivityEvent[] = [
     summary: "Sesión escolar sobre el trabajo de diseño y desarrollo que hay detrás de un proyecto de robótica.",
     description: "La modalidad TALKS en Colegios se coordina con cada institución y no está abierta al público general.",
     highlights: ["Tema: ¿Qué hay detrás de un proyecto de robótica?", "Actividad coordinada con el colegio"],
-    image: "/assets/nasa/education/cadre-autonomy-test.webp",
+    image: withBaseUrl("/assets/nasa/education/cadre-autonomy-test.webp"),
     imageAlt: "Rover de investigación durante una prueba de autonomía; imagen referencial para TALKS de robótica.",
   }),
   schoolTalk({
@@ -233,7 +234,7 @@ export const EVENTS: ActivityEvent[] = [
     summary: "Sesión escolar en Cristo Rey sobre la física detrás de los cohetes.",
     description: "El resumen de actividades ubica esta charla en febrero, pero advierte que el año podría ser 2026 o 2027. La fecha no se presenta como confirmada.",
     highlights: ["Tema: La física detrás de los cohetes"],
-    image: "/assets/nasa/education/aerospace-wind-tunnel.webp",
+    image: withBaseUrl("/assets/nasa/education/aerospace-wind-tunnel.webp"),
     imageAlt: "Ala de aeronave a escala preparada para una prueba en túnel de viento; imagen referencial para una charla de física.",
     verificationNote: "Confirmar fecha y año antes de publicar una convocatoria.",
   }),
@@ -281,7 +282,7 @@ export const EVENTS: ActivityEvent[] = [
     summary: "Sesión escolar sobre la física que conecta la Tierra con la exploración de otros planetas.",
     description: "El resumen de actividades ubica esta charla en febrero, pero advierte que el año podría ser 2026 o 2027. La fecha no se presenta como confirmada.",
     highlights: ["Tema: La física detrás de la exploración espacial: de la Tierra a otros planetas"],
-    image: "/assets/nasa/education/artemis-lunar-crater.webp",
+    image: withBaseUrl("/assets/nasa/education/artemis-lunar-crater.webp"),
     imageAlt: "Superficie lunar y sombras de cráter; imagen referencial para una charla de exploración espacial.",
     verificationNote: "Confirmar fecha/año antes de publicar una convocatoria.",
   }),

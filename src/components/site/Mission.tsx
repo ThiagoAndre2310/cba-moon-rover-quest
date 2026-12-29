@@ -4,13 +4,14 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
 import { prefersReducedMotion, registerMotionPlugins } from "@/lib/motion";
+import { withBaseUrl } from "@/lib/base-url";
 import { SectionLabel } from "./SectionLabel";
 
 const STORIES = [
   {
     number: "01",
     title: "Misión",
-    image: "/assets/nasa/mission/mars-rover-twins-jpl.webp",
+    image: withBaseUrl("/assets/nasa/mission/mars-rover-twins-jpl.webp"),
     alt: "Modelos de ingeniería de Curiosity y Perseverance en el taller de pruebas del JPL",
     credit: "NASA / JPL-Caltech · modelos de ingeniería de rovers",
     lead: "Convertir la curiosidad en ingeniería práctica.",
@@ -20,7 +21,7 @@ const STORIES = [
   {
     number: "02",
     title: "Visión",
-    image: "/assets/nasa/education/aerospace-wind-tunnel.webp",
+    image: withBaseUrl("/assets/nasa/education/aerospace-wind-tunnel.webp"),
     alt: "Ala de aeronave a escala preparada para una prueba en el túnel de viento de la NASA en Langley",
     credit: "NASA / David C. Bowman · prueba en túnel de viento",
     lead: "Acercar la ciencia y la tecnología a todas las personas.",
@@ -30,7 +31,7 @@ const STORIES = [
   {
     number: "03",
     title: "Propósito",
-    image: "/assets/nasa/shared/herc-students-rover.webp",
+    image: withBaseUrl("/assets/nasa/shared/herc-students-rover.webp"),
     alt: "Estudiantes conducen un rover de propulsión humana sobre grava durante una prueba del HERC",
     credit: "NASA / Charles Beason · HERC 2025",
     lead: "Reunir a quienes construyen, aprenden y hacen preguntas.",
@@ -40,9 +41,9 @@ const STORIES = [
 ];
 
 const PATHS = [
-  { to: "/educacion", label: "Centro educativo", detail: "Explora las ideas que sustentan la ingeniería.", image: "/assets/nasa/education/cadre-mini-rover-rock.webp", alt: "Un rover de desarrollo CADRE avanza sobre una roca" },
-  { to: "/equipo", label: "Nuestro equipo", detail: "Conoce a las personas y disciplinas que participan.", image: "/assets/nasa/education/cad-3d-coronagraph-system.webp", alt: "Ingenieros trabajan en un instrumento espacial junto a su modelo digital" },
-  { to: "/actividades", label: "Actividades", detail: "Conoce los talleres, las pruebas y las novedades del proyecto.", image: "/assets/nasa/education/planetary-rover-test-yard.webp", alt: "A rover engineering model drives through a simulated Mars yard" },
+  { to: "/educacion", label: "Centro educativo", detail: "Explora las ideas que sustentan la ingeniería.", image: withBaseUrl("/assets/nasa/education/cadre-mini-rover-rock.webp"), alt: "Un rover de desarrollo CADRE avanza sobre una roca" },
+  { to: "/equipo", label: "Nuestro equipo", detail: "Conoce a las personas y disciplinas que participan.", image: withBaseUrl("/assets/nasa/education/cad-3d-coronagraph-system.webp"), alt: "Ingenieros trabajan en un instrumento espacial junto a su modelo digital" },
+  { to: "/actividades", label: "Actividades", detail: "Conoce los talleres, las pruebas y las novedades del proyecto.", image: withBaseUrl("/assets/nasa/education/planetary-rover-test-yard.webp"), alt: "A rover engineering model drives through a simulated Mars yard" },
 ] as const;
 
 export function Mission() {
@@ -112,7 +113,7 @@ export function Mission() {
 
       <div className="relative isolate overflow-hidden bg-ink py-20 text-primary-foreground sm:py-28 lg:py-36">
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          <img data-mission-depth src="/assets/nasa/shared/mars-yard-rover-mobility-test.webp" alt="" loading="lazy" width={1500} height={1000} className="absolute inset-0 size-full scale-110 object-cover opacity-25" />
+          <img data-mission-depth src={withBaseUrl("/assets/nasa/shared/mars-yard-rover-mobility-test.webp")} alt="" loading="lazy" width={1500} height={1000} className="absolute inset-0 size-full scale-110 object-cover opacity-25" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
         </div>
         <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
