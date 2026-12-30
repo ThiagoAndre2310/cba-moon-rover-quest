@@ -30,8 +30,8 @@ function ActivityDetailPage() {
   const today = localDateKey();
   const status = getActivityStatus(event, today);
   const eventIndex = EVENTS.findIndex((item) => item.slug === slug);
-  const previous = EVENTS[(eventIndex - 1 + EVENTS.length) % EVENTS.length];
-  const next = EVENTS[(eventIndex + 1) % EVENTS.length];
+  const previous = EVENTS[(eventIndex - 1 + EVENTS.length) % EVENTS.length] ?? event;
+  const next = EVENTS[(eventIndex + 1) % EVENTS.length] ?? event;
   const related = EVENTS.filter((item) => item.slug !== event.slug && item.category === event.category).slice(0, 2);
 
   return <>

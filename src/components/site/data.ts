@@ -130,7 +130,9 @@ const cinemaTalk = (slug: string, topic: string, date: string, image: string): A
   imageAlt: `Imagen referencial de divulgación científica para la charla TALKS STEM sobre ${topic.toLowerCase()}.`,
 });
 
-const schoolTalk = (event: ActivityEvent): ActivityEvent => ({
+const schoolTalk = (
+  event: Omit<ActivityEvent, "category"> & { category?: string },
+): ActivityEvent => ({
   ...event,
   category: "TALKS en colegios",
   access: "Sesión coordinada con la institución; no abierta al público general.",

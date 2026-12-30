@@ -21,11 +21,11 @@ function EducationArticlePage() {
   const { slug } = Route.useParams();
   const article = EDUCATION_ARTICLES.find((item) => item.slug === slug)!;
   const progressRef = useRef<HTMLDivElement>(null);
-  const articleRef = useRef<HTMLElement>(null);
+  const articleRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState(0);
   const articleIndex = EDUCATION_ARTICLES.findIndex((item) => item.slug === slug);
-  const previous = EDUCATION_ARTICLES[(articleIndex - 1 + EDUCATION_ARTICLES.length) % EDUCATION_ARTICLES.length];
-  const next = EDUCATION_ARTICLES[(articleIndex + 1) % EDUCATION_ARTICLES.length];
+  const previous = EDUCATION_ARTICLES[(articleIndex - 1 + EDUCATION_ARTICLES.length) % EDUCATION_ARTICLES.length] ?? article;
+  const next = EDUCATION_ARTICLES[(articleIndex + 1) % EDUCATION_ARTICLES.length] ?? article;
   const related = EDUCATION_ARTICLES.filter((item) => item.slug !== slug && (item.category === article.category || item.slug === "design-prototyping")).slice(0, 3);
 
   useEffect(() => {
@@ -59,7 +59,7 @@ function EducationArticlePage() {
       <header className="relative isolate overflow-hidden bg-gradient-deep text-primary-foreground">
         <div className="absolute inset-0 -z-10"><img src={article.image} alt="" fetchPriority="high" className="size-full object-cover opacity-25" /><div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/35" /></div>
         <div className="mx-auto max-w-[90rem] px-5 pb-16 pt-32 sm:px-8 sm:pb-20 lg:px-12 lg:pb-28 lg:pt-44">
-          <Link to="/educacion/" className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 transition-colors hover:text-primary-foreground"><ArrowLeft className="size-4" />Volver al Centro educativo</Link>
+          <Link to="/educacion" className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 transition-colors hover:text-primary-foreground"><ArrowLeft className="size-4" />Volver al Centro educativo</Link>
           <div data-article-entrance className="mt-12 max-w-4xl">
             <p className="eyebrow text-glow">{article.category} · {article.difficulty} · {article.minutes} min de lectura</p>
             <h1 className="mt-6 text-[clamp(2.8rem,7vw,6.7rem)] leading-[0.96] font-semibold tracking-[-0.045em]">{article.title}</h1>
@@ -121,7 +121,7 @@ function EducationArticlePage() {
         <img src={item.image} alt={item.alt} loading="lazy" width={1500} height={1000} className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         <div className="p-5"><p className="eyebrow text-azure">{item.category}</p><h3 className="mt-2 text-xl font-semibold tracking-tight text-navy">{item.title}</h3></div>
       </Link>)}</div>
-      <Link to="/educacion/" className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5">Volver al Centro educativo <ArrowLeft className="size-4" /></Link>
+      <Link to="/educacion" className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5">Volver al Centro educativo <ArrowLeft className="size-4" /></Link>
     </section>
   </div>;
 }
