@@ -20,7 +20,7 @@ export function HeroMedia({ poster, videoRef, playing, onPlayingChange }: HeroMe
         fetchPriority="high"
         width={1792}
         height={1008}
-        className="absolute inset-0 size-full object-cover object-[68%_50%]"
+        className="cinematic-media absolute inset-0 size-full object-cover object-[68%_50%]"
       />
       <video
         ref={videoRef}
@@ -34,7 +34,7 @@ export function HeroMedia({ poster, videoRef, playing, onPlayingChange }: HeroMe
         onPlaying={() => onPlayingChange(true)}
         onPause={() => onPlayingChange(false)}
         className={
-          "absolute inset-0 size-full object-cover object-[68%_50%] transition-opacity duration-1000 " +
+          "cinematic-media absolute inset-0 size-full object-cover object-[68%_50%] transition-opacity duration-1000 " +
           (playing ? "opacity-100" : "opacity-0")
         }
       >

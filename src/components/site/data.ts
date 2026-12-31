@@ -97,6 +97,8 @@ export type ActivityEvent = {
   category: string;
   /** Verified day of the activity as YYYY-MM-DD. Omit when source material conflicts. */
   date?: string;
+  /** Final day for multi-day activities, as YYYY-MM-DD. */
+  dateEnd?: string;
   dateNote?: string;
   time?: string;
   timeNote?: string;
@@ -125,7 +127,7 @@ const cinemaTalk = (slug: string, topic: string, date: string, image: string): A
   description: "TALKS STEM combina charlas, demostraciones y actividades participativas. Esta modalidad del Cine CBA está dirigida al público general.",
   highlights: [`Tema: ${topic}`, "Modalidad abierta al público"],
   access: "Entrada gratuita.",
-  registration: "Registro previo requerido; no se proporcionó un enlace de inscripción.",
+  registration: "La inscripción aún no está habilitada. El equipo publicará aquí la información confirmada cuando abra el registro.",
   image,
   imageAlt: `Imagen referencial de divulgación científica para la charla TALKS STEM sobre ${topic.toLowerCase()}.`,
 });
@@ -145,31 +147,31 @@ export const EVENTS: ActivityEvent[] = [
     slug: "feria-stem-2027",
     title: "Feria STEM",
     category: "Feria y talleres",
-    dateNote: "Fecha por confirmar",
+    date: "2027-02-18",
+    dateEnd: "2027-02-19",
     time: "09:00–12:00 · 14:30–18:00",
     place: "CBA, calle Sucre · Santa Cruz de la Sierra, Bolivia",
     summary: "Un encuentro de divulgación y experimentación que conecta ciencia, tecnología, ingeniería y matemáticas con la vida cotidiana.",
     description: "La feria está pensada especialmente para estudiantes de promoción y pre-promoción, y también contempla familias, docentes, universitarios y público curioso.",
     highlights: ["Stands interactivos y STEM Talks", "Talleres prácticos de diseño de puentes y lógica", "Observación solar guiada", "Participación de universidades y clubes de ciencia"],
     access: "Abierta al público y gratuita.",
-    registration: "Registro recomendado para reservar cupo en los talleres; no se proporcionó un enlace de inscripción.",
+    registration: "Inscripción abierta para visitantes. La confirmación es inmediata; las propuestas expositoras quedan pendientes de revisión.",
     image: withBaseUrl("/assets/nasa/education/aerospace-wind-tunnel.webp"),
     imageAlt: "Ala de aeronave a escala preparada para una prueba en túnel de viento; imagen referencial para la Feria STEM.",
-    verificationNote: "La información compartida menciona el 11 y el 18 de febrero, y una FAQ todavía dice 2026. La fecha y el año quedan por confirmar hasta unificar esos datos.",
   },
   {
     slug: "cientifico-por-un-dia-2027",
     title: "Científico por un Día",
     category: "Experiencia STEM",
-    date: "2027-02-06",
+    date: "2027-02-13",
     time: "Inicio 14:30 · cierre por confirmar",
     timeNote: "El resumen general indica cierre a las 21:30; el cronograma compartido termina a las 21:00.",
     place: "CBA · Santa Cruz de la Sierra, Bolivia",
     summary: "Una experiencia interactiva para estudiantes de secundaria que eligen dos de cinco áreas STEM y las exploran en dos recorridos prácticos.",
     description: "Cada participante selecciona dos áreas entre Ciencias Naturales, Tecnología y Robótica, Ingeniería, Astronomía y Matemáticas para explorar mediante talleres, experimentos y desafíos.",
-    highlights: ["Inauguración a las 14:30", "Primer recorrido: 15:15–17:45", "Break: 17:45", "Segundo recorrido: 18:45–20:45", "El cronograma indica cierre a las 21:00; confirmar la hora final"],
-    access: "Actividad gratuita para estudiantes de secundaria; cupos limitados.",
-    registration: "Registro previo obligatorio; no se proporcionó un enlace de inscripción.",
+    highlights: ["Inauguración a las 14:30", "Primer recorrido: 15:15–17:45", "Pausa: 17:45", "Segundo recorrido: 18:45–20:45", "El cronograma indica cierre a las 21:00; confirmar la hora final"],
+    access: "Actividad gratuita para estudiantes de secundaria.",
+    registration: "Inscripción abierta con confirmación inmediata.",
     image: withBaseUrl("/assets/nasa/shared/herc-students-rover.webp"),
     imageAlt: "Estudiantes conducen un rover de propulsión humana por un circuito; imagen referencial para una experiencia educativa STEM.",
   },
@@ -329,6 +331,15 @@ const DATE_FORMAT = new Intl.DateTimeFormat("es", {
 });
 
 export const formatEventDate = (date: string) => DATE_FORMAT.format(new Date(`${date}T00:00:00Z`));
+export const formatEventDateRange = (date: string, dateEnd?: string) => {
+  if (!dateEnd) return formatEventDate(date);
+  const start = new Date(`${date}T00:00:00Z`);
+  const end = new Date(`${dateEnd}T00:00:00Z`);
+  if (start.getUTCMonth() === end.getUTCMonth() && start.getUTCFullYear() === end.getUTCFullYear()) {
+    return `${start.getUTCDate()}–${DATE_FORMAT.format(end)}`;
+  }
+  return `${formatEventDate(date)} – ${formatEventDate(dateEnd)}`;
+};
 
 type TeamContent = {
   members: TeamMember[];
@@ -392,6 +403,9 @@ export function contentProblems({ members, mentors, partners, events }: TeamCont
     if (blank(event.category)) problems.push(`Actividades: "${event.title}" necesita una categoría`);
     if (event.date ? !isRealDay(event.date) : blank(event.dateNote ?? "")) {
       problems.push(`Actividades: "${event.title}" necesita una fecha válida o una nota de confirmación`);
+    }
+    if (event.dateEnd && (!event.date || !isRealDay(event.dateEnd) || event.dateEnd < event.date)) {
+      problems.push(`Actividades: "${event.title}" necesita un último día válido posterior a su fecha de inicio`);
     }
     checkAddress(`Actividades: "${event.title}"`, event.link);
   }

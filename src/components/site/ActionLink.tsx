@@ -24,7 +24,7 @@ const tones = {
 /** Pill action with a fill that rises on hover and an arrow that launches. */
 export function ActionLink({ href, to, children, tone = "light", className }: ActionLinkProps) {
   const classes = cn(
-    "group relative isolate inline-flex h-14 items-center gap-4 overflow-hidden rounded-full pr-2 pl-7 text-sm font-medium tracking-wide transition-[box-shadow,transform] duration-500 ease-out-expo",
+    "group relative isolate inline-flex h-14 items-center gap-4 overflow-hidden rounded-full pr-2 pl-7 text-sm font-medium tracking-wide transition-[box-shadow,transform,background-color,color] duration-500 ease-out-expo hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-azure focus-visible:outline-offset-4",
     "before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:transition-transform before:duration-500 before:ease-out-expo hover:before:scale-y-100",
     "active:scale-[0.98]",
     tones[tone],

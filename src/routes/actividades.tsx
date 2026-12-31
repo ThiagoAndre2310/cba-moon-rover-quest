@@ -6,6 +6,7 @@ import { ActivityGallery } from "@/components/site/ActivityGallery";
 import { Agenda } from "@/components/site/Agenda";
 import { CallToAction } from "@/components/site/CallToAction";
 import { PageHero } from "@/components/site/PageHero";
+import { RegistrationChoices } from "@/components/site/RegistrationChoices";
 import { SeasonPath } from "@/components/site/SeasonPath";
 
 const TITLE = "Actividades y eventos — CBA HERC";
@@ -52,6 +53,7 @@ function ActividadesPage() {
           Ruta de la temporada
         </ActionLink>
       </PageHero>
+      <RegistrationChoices />
       <Agenda />
       <SeasonPath />
       <ActivityGallery />

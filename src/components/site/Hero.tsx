@@ -66,7 +66,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-primary-foreground"
+      className="hero-atmosphere relative isolate flex min-h-svh flex-col overflow-hidden text-primary-foreground"
     >
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <div ref={mediaRef} className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform">
@@ -83,6 +83,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/70 to-transparent lg:via-ink/45" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-ink via-ink/60 to-transparent" />
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-ink/80 to-transparent" />
+      <div aria-hidden="true" className="hero-light-spill pointer-events-none absolute inset-0 -z-10" />
 
       {/* Orbital trajectories */}
       <svg

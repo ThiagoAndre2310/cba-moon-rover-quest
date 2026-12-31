@@ -58,9 +58,9 @@ describe("Activities agenda", () => {
     const { upcoming, past, unconfirmed } = splitEvents(EVENTS, "2026-12-28");
 
     expect(EVENTS).toHaveLength(16);
-    expect(upcoming).toHaveLength(6);
+    expect(upcoming).toHaveLength(7);
     expect(past).toHaveLength(4);
-    expect(unconfirmed).toHaveLength(6);
+    expect(unconfirmed).toHaveLength(5);
     expect(filterActivityEvents(EVENTS, "TALKS en el Cine CBA")).toHaveLength(5);
     expect(filterActivityEvents(EVENTS, "TALKS en colegios")).toHaveLength(9);
   });

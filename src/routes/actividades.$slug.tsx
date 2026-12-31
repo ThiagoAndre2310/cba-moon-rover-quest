@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock3, MapPin } from "luci
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { EVENTS, formatEventDate, getActivityStatus, localDateKey, type ActivityEvent } from "@/components/site/data";
+import { EVENTS, formatEventDateRange, getActivityStatus, localDateKey, type ActivityEvent } from "@/components/site/data";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { Reveal } from "@/components/site/Reveal";
@@ -33,6 +33,15 @@ function ActivityDetailPage() {
   const previous = EVENTS[(eventIndex - 1 + EVENTS.length) % EVENTS.length];
   const next = EVENTS[(eventIndex + 1) % EVENTS.length];
   const related = EVENTS.filter((item) => item.slug !== event.slug && item.category === event.category).slice(0, 2);
+  const registrationType = event.slug.startsWith("talks-colegio-")
+    ? "charlas-colegio"
+    : event.slug.startsWith("talks-cine-")
+      ? "charlas-cine"
+      : event.slug.startsWith("cientifico-")
+        ? "cientifico-por-un-dia"
+        : event.slug.startsWith("feria-stem-")
+          ? "feria-stem"
+          : null;
 
   return <>
     <PageHero
@@ -57,7 +66,7 @@ function ActivityDetailPage() {
           <Reveal><SectionLabel index="01" className="text-azure">Información de actividad</SectionLabel></Reveal>
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <Metadata icon={CalendarDays} label="Fecha">
-              {event.date ? <time dateTime={event.date}>{formatEventDate(event.date)}</time> : event.dateNote ?? "Fecha por confirmar"}
+              {event.date ? <time dateTime={event.date}>{formatEventDateRange(event.date, event.dateEnd)}</time> : event.dateNote ?? "Fecha por confirmar"}
             </Metadata>
             {event.time ? <Metadata icon={Clock3} label="Horario">{event.time}</Metadata> : null}
             {event.place ? <Metadata icon={MapPin} label="Lugar">{event.place}</Metadata> : null}
@@ -67,6 +76,15 @@ function ActivityDetailPage() {
           </div>
           {event.access ? <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{event.access}</p> : null}
           {event.registration ? <p className="mt-3 rounded-xl border border-azure/20 bg-sky/60 p-4 text-sm leading-relaxed text-navy">{event.registration}</p> : null}
+          {registrationType ? (
+            <Link
+              to="/inscripciones/$tipo"
+              params={{ tipo: registrationType }}
+              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-navy px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-azure focus-visible:outline-2 focus-visible:outline-azure focus-visible:outline-offset-4"
+            >
+              {registrationType === "charlas-colegio" ? "Solicitar una charla" : "Consultar inscripción"}
+            </Link>
+          ) : null}
         </div>
 
         <div className="lg:col-span-8">

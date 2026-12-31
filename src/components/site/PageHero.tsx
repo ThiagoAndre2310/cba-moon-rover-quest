@@ -36,7 +36,7 @@ export function PageHero({
   const imageRef = useParallax<HTMLDivElement>(0.045);
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-deep text-primary-foreground">
+    <section data-page-index={index} className="page-hero-atmosphere relative isolate overflow-hidden text-primary-foreground">
       <div aria-hidden="true" className="blueprint-grid absolute inset-0 -z-10" />
       <svg
         aria-hidden="true"
@@ -88,7 +88,7 @@ export function PageHero({
             <path d="M60 4v24M60 92v24M4 60h24M92 60h24" stroke="currentColor" strokeOpacity="0.6" />
             <circle cx="60" cy="60" r="3" fill="currentColor" />
           </svg>
-          <figure className="group relative -mx-5 overflow-hidden rounded-tl-[4.5rem] sm:-mx-8 lg:mx-0 lg:-mr-12 min-[90rem]:-mr-[calc((100vw_-_90rem)/2_+_3rem)]">
+          <figure className="group relative -mx-5 overflow-hidden rounded-tl-[4.5rem] bg-ink/20 shadow-float ring-1 ring-inset ring-primary-foreground/10 sm:-mx-8 lg:mx-0 lg:-mr-12 min-[90rem]:-mr-[calc((100vw_-_90rem)/2_+_3rem)]">
             <div ref={imageRef} className="will-change-transform">
               <img
                 src={image}

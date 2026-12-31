@@ -82,7 +82,7 @@ export function LearningTracks() {
   const featured = EDUCATION_ARTICLES[1];
 
   return (
-    <section id="rutas" className="education-article-motion relative isolate overflow-hidden bg-navy py-24 text-primary-foreground sm:py-32 lg:py-40">
+    <section id="rutas" className="education-atmosphere education-article-motion relative isolate overflow-hidden py-24 text-primary-foreground sm:py-32 lg:py-40">
       <div aria-hidden="true" className="blueprint-grid absolute inset-0 -z-10 opacity-70" />
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -102,7 +102,7 @@ export function LearningTracks() {
         </div>
 
         <Reveal delay={120}>
-          <Link to="/educacion/$slug" params={{ slug: featured.slug }} className="group mt-14 grid overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] border border-primary-foreground/15 bg-ink/40 md:grid-cols-2 lg:mt-20">
+          <Link to="/educacion/$slug" params={{ slug: featured.slug }} className="soft-card group mt-14 grid overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] border border-primary-foreground/15 bg-ink/40 md:grid-cols-2 lg:mt-20">
             <div className="relative min-h-64 overflow-hidden md:min-h-[28rem]">
               <img src={featured.image} alt={featured.alt} width={1500} height={1000} fetchPriority="high" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.035]" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent md:bg-gradient-to-r" />
@@ -144,7 +144,7 @@ export function LearningTracks() {
         {filtered.length ? (
           <ul ref={gridRef} className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((article, index) => <li key={article.slug} data-article-card data-flip-id={article.slug}>
-              <Link to="/educacion/$slug" params={{ slug: article.slug }} className="group flex h-full flex-col overflow-hidden rounded-tl-[2rem] rounded-br-[2rem] border border-primary-foreground/15 bg-ink/35 transition-colors hover:border-glow/55 focus-visible:outline-2 focus-visible:outline-glow">
+              <Link to="/educacion/$slug" params={{ slug: article.slug }} className="soft-card group flex h-full flex-col overflow-hidden rounded-tl-[2rem] rounded-br-[2rem] border border-primary-foreground/15 bg-ink/35 hover:border-glow/55 focus-visible:outline-2 focus-visible:outline-glow">
                 <div className="relative overflow-hidden">
                   <img src={article.image} alt={article.alt} width={1500} height={1000} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]" />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/65 to-transparent" />

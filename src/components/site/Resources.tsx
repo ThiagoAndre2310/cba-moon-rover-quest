@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { RESOURCES } from "./data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
+import { EducationalVideos } from "./EducationalVideos";
 
 const PLANNED = [
   {
@@ -94,6 +95,9 @@ export function Resources() {
             </ul>
           )}
         </div>
+      </div>
+      <div className="relative mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
+        <EducationalVideos />
       </div>
     </section>
   );

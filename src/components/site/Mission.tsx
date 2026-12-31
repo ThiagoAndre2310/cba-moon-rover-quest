@@ -43,7 +43,7 @@ const STORIES = [
 const PATHS = [
   { to: "/educacion", label: "Centro educativo", detail: "Explora las ideas que sustentan la ingeniería.", image: withBaseUrl("/assets/nasa/education/cadre-mini-rover-rock.webp"), alt: "Un rover de desarrollo CADRE avanza sobre una roca" },
   { to: "/equipo", label: "Nuestro equipo", detail: "Conoce a las personas y disciplinas que participan.", image: withBaseUrl("/assets/nasa/education/cad-3d-coronagraph-system.webp"), alt: "Ingenieros trabajan en un instrumento espacial junto a su modelo digital" },
-  { to: "/actividades", label: "Actividades", detail: "Conoce los talleres, las pruebas y las novedades del proyecto.", image: withBaseUrl("/assets/nasa/education/planetary-rover-test-yard.webp"), alt: "A rover engineering model drives through a simulated Mars yard" },
+  { to: "/actividades", label: "Actividades", detail: "Conoce los talleres, las pruebas y las novedades del proyecto.", image: withBaseUrl("/assets/nasa/education/planetary-rover-test-yard.webp"), alt: "Un modelo de ingeniería de rover recorre un terreno simulado de Marte" },
 ] as const;
 
 export function Mission() {
@@ -72,7 +72,7 @@ export function Mission() {
   }, []);
 
   return (
-    <section id="mision" ref={sectionRef} className="relative overflow-hidden bg-background text-foreground">
+    <section id="mision" ref={sectionRef} className="mission-atmosphere relative overflow-hidden text-foreground">
       <div className="relative mx-auto max-w-[90rem] px-5 pb-20 pt-24 sm:px-8 sm:pb-28 sm:pt-32 lg:px-12 lg:pb-36 lg:pt-44">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
@@ -96,7 +96,7 @@ export function Mission() {
                 <p className="mt-7 max-w-lg border-l border-azure/50 pl-4 text-sm leading-relaxed text-navy/75">{story.note}</p>
               </div>
               <figure className={`relative lg:col-span-7 ${index % 2 ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-6"}`}>
-                <div className="relative overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] bg-sky shadow-float sm:rounded-tl-[5rem]">
+                <div className="relative overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] bg-sky shadow-float ring-1 ring-inset ring-navy/10 sm:rounded-tl-[5rem]">
                   <img data-story-image data-mission-depth src={story.image} alt={story.alt} width={1500} height={1000} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[5/4]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />
                   <figcaption className="eyebrow absolute bottom-5 left-5 text-[0.55rem] text-white drop-shadow sm:bottom-7 sm:left-7">{story.credit}</figcaption>

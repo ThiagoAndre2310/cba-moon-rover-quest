@@ -11,10 +11,34 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ActividadesRouteImport } from './routes/actividades'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as EquipoRouteImport } from './routes/equipo'
 import { Route as ActividadesSlugRouteImport } from './routes/actividades.$slug'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as ApiActivitiesRouteImport } from './routes/api.activities'
+import { Route as ApiEventsRouteImport } from './routes/api.events'
+import { Route as ApiExhibitorProjectsRouteImport } from './routes/api.exhibitor-projects'
+import { Route as ApiHealthRouteImport } from './routes/api.health'
+import { Route as ApiRegistrationsRouteImport } from './routes/api.registrations'
+import { Route as ApiSchoolTalkRequestsRouteImport } from './routes/api.school-talk-requests'
 import { Route as EducacionIndexRouteImport } from './routes/educacion.index'
 import { Route as EducacionSlugRouteImport } from './routes/educacion.$slug'
+import { Route as InscripcionesTipoRouteImport } from './routes/inscripciones.$tipo'
+import { Route as ApiActivitiesSlugRouteImport } from './routes/api.activities.$slug'
+import { Route as ApiAdminExhibitorProjectsRouteImport } from './routes/api.admin.exhibitor-projects'
+import { Route as ApiAdminFilesRouteImport } from './routes/api.admin.files'
+import { Route as ApiAdminRegistrationsRouteImport } from './routes/api.admin.registrations'
+import { Route as ApiAdminSchoolTalkRequestsRouteImport } from './routes/api.admin.school-talk-requests'
+import { Route as ApiAdminStatsRouteImport } from './routes/api.admin.stats'
+import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
+import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
+import { Route as ApiEventsSlugRouteImport } from './routes/api.events.$slug'
+import { Route as ApiAdminAuthorizationsIdRouteImport } from './routes/api.admin.authorizations.$id'
+import { Route as ApiAdminExhibitorProjectsIdRouteImport } from './routes/api.admin.exhibitor-projects.$id'
+import { Route as ApiAdminFilesIdRouteImport } from './routes/api.admin.files.$id'
+import { Route as ApiAdminRegistrationsIdRouteImport } from './routes/api.admin.registrations.$id'
+import { Route as ApiAdminSchoolTalkRequestsIdRouteImport } from './routes/api.admin.school-talk-requests.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,6 +48,11 @@ const IndexRoute = IndexRouteImport.update({
 const ActividadesRoute = ActividadesRouteImport.update({
   id: '/actividades',
   path: '/actividades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EquipoRoute = EquipoRouteImport.update({
@@ -36,6 +65,41 @@ const ActividadesSlugRoute = ActividadesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ActividadesRoute,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ApiActivitiesRoute = ApiActivitiesRouteImport.update({
+  id: '/api/activities',
+  path: '/api/activities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiEventsRoute = ApiEventsRouteImport.update({
+  id: '/api/events',
+  path: '/api/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiExhibitorProjectsRoute = ApiExhibitorProjectsRouteImport.update({
+  id: '/api/exhibitor-projects',
+  path: '/api/exhibitor-projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRegistrationsRoute = ApiRegistrationsRouteImport.update({
+  id: '/api/registrations',
+  path: '/api/registrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSchoolTalkRequestsRoute = ApiSchoolTalkRequestsRouteImport.update({
+  id: '/api/school-talk-requests',
+  path: '/api/school-talk-requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EducacionIndexRoute = EducacionIndexRouteImport.update({
   id: '/educacion/',
   path: '/educacion/',
@@ -46,65 +110,311 @@ const EducacionSlugRoute = EducacionSlugRouteImport.update({
   path: '/educacion/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InscripcionesTipoRoute = InscripcionesTipoRouteImport.update({
+  id: '/inscripciones/$tipo',
+  path: '/inscripciones/$tipo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiActivitiesSlugRoute = ApiActivitiesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ApiActivitiesRoute,
+} as any)
+const ApiAdminExhibitorProjectsRoute =
+  ApiAdminExhibitorProjectsRouteImport.update({
+    id: '/api/admin/exhibitor-projects',
+    path: '/api/admin/exhibitor-projects',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminFilesRoute = ApiAdminFilesRouteImport.update({
+  id: '/api/admin/files',
+  path: '/api/admin/files',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminRegistrationsRoute = ApiAdminRegistrationsRouteImport.update({
+  id: '/api/admin/registrations',
+  path: '/api/admin/registrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminSchoolTalkRequestsRoute =
+  ApiAdminSchoolTalkRequestsRouteImport.update({
+    id: '/api/admin/school-talk-requests',
+    path: '/api/admin/school-talk-requests',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminStatsRoute = ApiAdminStatsRouteImport.update({
+  id: '/api/admin/stats',
+  path: '/api/admin/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
+  id: '/api/auth/session',
+  path: '/api/auth/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiEventsSlugRoute = ApiEventsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ApiEventsRoute,
+} as any)
+const ApiAdminAuthorizationsIdRoute =
+  ApiAdminAuthorizationsIdRouteImport.update({
+    id: '/api/admin/authorizations/$id',
+    path: '/api/admin/authorizations/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminExhibitorProjectsIdRoute =
+  ApiAdminExhibitorProjectsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiAdminExhibitorProjectsRoute,
+  } as any)
+const ApiAdminFilesIdRoute = ApiAdminFilesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiAdminFilesRoute,
+} as any)
+const ApiAdminRegistrationsIdRoute = ApiAdminRegistrationsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiAdminRegistrationsRoute,
+} as any)
+const ApiAdminSchoolTalkRequestsIdRoute =
+  ApiAdminSchoolTalkRequestsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiAdminSchoolTalkRequestsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/actividades': typeof ActividadesRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/equipo': typeof EquipoRoute
   '/actividades/$slug': typeof ActividadesSlugRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/activities': typeof ApiActivitiesRouteWithChildren
+  '/api/events': typeof ApiEventsRouteWithChildren
+  '/api/exhibitor-projects': typeof ApiExhibitorProjectsRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/registrations': typeof ApiRegistrationsRoute
+  '/api/school-talk-requests': typeof ApiSchoolTalkRequestsRoute
   '/educacion/$slug': typeof EducacionSlugRoute
+  '/inscripciones/$tipo': typeof InscripcionesTipoRoute
   '/educacion/': typeof EducacionIndexRoute
+  '/api/activities/$slug': typeof ApiActivitiesSlugRoute
+  '/api/admin/exhibitor-projects': typeof ApiAdminExhibitorProjectsRouteWithChildren
+  '/api/admin/files': typeof ApiAdminFilesRouteWithChildren
+  '/api/admin/registrations': typeof ApiAdminRegistrationsRouteWithChildren
+  '/api/admin/school-talk-requests': typeof ApiAdminSchoolTalkRequestsRouteWithChildren
+  '/api/admin/stats': typeof ApiAdminStatsRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/events/$slug': typeof ApiEventsSlugRoute
+  '/api/admin/authorizations/$id': typeof ApiAdminAuthorizationsIdRoute
+  '/api/admin/exhibitor-projects/$id': typeof ApiAdminExhibitorProjectsIdRoute
+  '/api/admin/files/$id': typeof ApiAdminFilesIdRoute
+  '/api/admin/registrations/$id': typeof ApiAdminRegistrationsIdRoute
+  '/api/admin/school-talk-requests/$id': typeof ApiAdminSchoolTalkRequestsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/actividades': typeof ActividadesRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/equipo': typeof EquipoRoute
   '/actividades/$slug': typeof ActividadesSlugRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/activities': typeof ApiActivitiesRouteWithChildren
+  '/api/events': typeof ApiEventsRouteWithChildren
+  '/api/exhibitor-projects': typeof ApiExhibitorProjectsRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/registrations': typeof ApiRegistrationsRoute
+  '/api/school-talk-requests': typeof ApiSchoolTalkRequestsRoute
   '/educacion/$slug': typeof EducacionSlugRoute
+  '/inscripciones/$tipo': typeof InscripcionesTipoRoute
   '/educacion': typeof EducacionIndexRoute
+  '/api/activities/$slug': typeof ApiActivitiesSlugRoute
+  '/api/admin/exhibitor-projects': typeof ApiAdminExhibitorProjectsRouteWithChildren
+  '/api/admin/files': typeof ApiAdminFilesRouteWithChildren
+  '/api/admin/registrations': typeof ApiAdminRegistrationsRouteWithChildren
+  '/api/admin/school-talk-requests': typeof ApiAdminSchoolTalkRequestsRouteWithChildren
+  '/api/admin/stats': typeof ApiAdminStatsRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/events/$slug': typeof ApiEventsSlugRoute
+  '/api/admin/authorizations/$id': typeof ApiAdminAuthorizationsIdRoute
+  '/api/admin/exhibitor-projects/$id': typeof ApiAdminExhibitorProjectsIdRoute
+  '/api/admin/files/$id': typeof ApiAdminFilesIdRoute
+  '/api/admin/registrations/$id': typeof ApiAdminRegistrationsIdRoute
+  '/api/admin/school-talk-requests/$id': typeof ApiAdminSchoolTalkRequestsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/actividades': typeof ActividadesRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/equipo': typeof EquipoRoute
   '/actividades/$slug': typeof ActividadesSlugRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/activities': typeof ApiActivitiesRouteWithChildren
+  '/api/events': typeof ApiEventsRouteWithChildren
+  '/api/exhibitor-projects': typeof ApiExhibitorProjectsRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/registrations': typeof ApiRegistrationsRoute
+  '/api/school-talk-requests': typeof ApiSchoolTalkRequestsRoute
   '/educacion/$slug': typeof EducacionSlugRoute
+  '/inscripciones/$tipo': typeof InscripcionesTipoRoute
   '/educacion/': typeof EducacionIndexRoute
+  '/api/activities/$slug': typeof ApiActivitiesSlugRoute
+  '/api/admin/exhibitor-projects': typeof ApiAdminExhibitorProjectsRouteWithChildren
+  '/api/admin/files': typeof ApiAdminFilesRouteWithChildren
+  '/api/admin/registrations': typeof ApiAdminRegistrationsRouteWithChildren
+  '/api/admin/school-talk-requests': typeof ApiAdminSchoolTalkRequestsRouteWithChildren
+  '/api/admin/stats': typeof ApiAdminStatsRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/events/$slug': typeof ApiEventsSlugRoute
+  '/api/admin/authorizations/$id': typeof ApiAdminAuthorizationsIdRoute
+  '/api/admin/exhibitor-projects/$id': typeof ApiAdminExhibitorProjectsIdRoute
+  '/api/admin/files/$id': typeof ApiAdminFilesIdRoute
+  '/api/admin/registrations/$id': typeof ApiAdminRegistrationsIdRoute
+  '/api/admin/school-talk-requests/$id': typeof ApiAdminSchoolTalkRequestsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/actividades'
+    | '/admin'
     | '/equipo'
     | '/actividades/$slug'
+    | '/admin/login'
+    | '/api/activities'
+    | '/api/events'
+    | '/api/exhibitor-projects'
+    | '/api/health'
+    | '/api/registrations'
+    | '/api/school-talk-requests'
     | '/educacion/$slug'
+    | '/inscripciones/$tipo'
     | '/educacion/'
+    | '/api/activities/$slug'
+    | '/api/admin/exhibitor-projects'
+    | '/api/admin/files'
+    | '/api/admin/registrations'
+    | '/api/admin/school-talk-requests'
+    | '/api/admin/stats'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/session'
+    | '/api/events/$slug'
+    | '/api/admin/authorizations/$id'
+    | '/api/admin/exhibitor-projects/$id'
+    | '/api/admin/files/$id'
+    | '/api/admin/registrations/$id'
+    | '/api/admin/school-talk-requests/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/actividades'
+    | '/admin'
     | '/equipo'
     | '/actividades/$slug'
+    | '/admin/login'
+    | '/api/activities'
+    | '/api/events'
+    | '/api/exhibitor-projects'
+    | '/api/health'
+    | '/api/registrations'
+    | '/api/school-talk-requests'
     | '/educacion/$slug'
+    | '/inscripciones/$tipo'
     | '/educacion'
+    | '/api/activities/$slug'
+    | '/api/admin/exhibitor-projects'
+    | '/api/admin/files'
+    | '/api/admin/registrations'
+    | '/api/admin/school-talk-requests'
+    | '/api/admin/stats'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/session'
+    | '/api/events/$slug'
+    | '/api/admin/authorizations/$id'
+    | '/api/admin/exhibitor-projects/$id'
+    | '/api/admin/files/$id'
+    | '/api/admin/registrations/$id'
+    | '/api/admin/school-talk-requests/$id'
   id:
     | '__root__'
     | '/'
     | '/actividades'
+    | '/admin'
     | '/equipo'
     | '/actividades/$slug'
+    | '/admin/login'
+    | '/api/activities'
+    | '/api/events'
+    | '/api/exhibitor-projects'
+    | '/api/health'
+    | '/api/registrations'
+    | '/api/school-talk-requests'
     | '/educacion/$slug'
+    | '/inscripciones/$tipo'
     | '/educacion/'
+    | '/api/activities/$slug'
+    | '/api/admin/exhibitor-projects'
+    | '/api/admin/files'
+    | '/api/admin/registrations'
+    | '/api/admin/school-talk-requests'
+    | '/api/admin/stats'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/session'
+    | '/api/events/$slug'
+    | '/api/admin/authorizations/$id'
+    | '/api/admin/exhibitor-projects/$id'
+    | '/api/admin/files/$id'
+    | '/api/admin/registrations/$id'
+    | '/api/admin/school-talk-requests/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ActividadesRoute: typeof ActividadesRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
   EquipoRoute: typeof EquipoRoute
+  ApiActivitiesRoute: typeof ApiActivitiesRouteWithChildren
+  ApiEventsRoute: typeof ApiEventsRouteWithChildren
+  ApiExhibitorProjectsRoute: typeof ApiExhibitorProjectsRoute
+  ApiHealthRoute: typeof ApiHealthRoute
+  ApiRegistrationsRoute: typeof ApiRegistrationsRoute
+  ApiSchoolTalkRequestsRoute: typeof ApiSchoolTalkRequestsRoute
   EducacionSlugRoute: typeof EducacionSlugRoute
+  InscripcionesTipoRoute: typeof InscripcionesTipoRoute
   EducacionIndexRoute: typeof EducacionIndexRoute
+  ApiAdminExhibitorProjectsRoute: typeof ApiAdminExhibitorProjectsRouteWithChildren
+  ApiAdminFilesRoute: typeof ApiAdminFilesRouteWithChildren
+  ApiAdminRegistrationsRoute: typeof ApiAdminRegistrationsRouteWithChildren
+  ApiAdminSchoolTalkRequestsRoute: typeof ApiAdminSchoolTalkRequestsRouteWithChildren
+  ApiAdminStatsRoute: typeof ApiAdminStatsRoute
+  ApiAuthLoginRoute: typeof ApiAuthLoginRoute
+  ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
+  ApiAuthSessionRoute: typeof ApiAuthSessionRoute
+  ApiAdminAuthorizationsIdRoute: typeof ApiAdminAuthorizationsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -123,6 +433,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActividadesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/equipo': {
       id: '/equipo'
       path: '/equipo'
@@ -137,6 +454,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActividadesSlugRouteImport
       parentRoute: typeof ActividadesRoute
     }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/api/activities': {
+      id: '/api/activities'
+      path: '/api/activities'
+      fullPath: '/api/activities'
+      preLoaderRoute: typeof ApiActivitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/events': {
+      id: '/api/events'
+      path: '/api/events'
+      fullPath: '/api/events'
+      preLoaderRoute: typeof ApiEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/exhibitor-projects': {
+      id: '/api/exhibitor-projects'
+      path: '/api/exhibitor-projects'
+      fullPath: '/api/exhibitor-projects'
+      preLoaderRoute: typeof ApiExhibitorProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/registrations': {
+      id: '/api/registrations'
+      path: '/api/registrations'
+      fullPath: '/api/registrations'
+      preLoaderRoute: typeof ApiRegistrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/school-talk-requests': {
+      id: '/api/school-talk-requests'
+      path: '/api/school-talk-requests'
+      fullPath: '/api/school-talk-requests'
+      preLoaderRoute: typeof ApiSchoolTalkRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/educacion/': {
       id: '/educacion/'
       path: '/educacion'
@@ -150,6 +516,118 @@ declare module '@tanstack/react-router' {
       fullPath: '/educacion/$slug'
       preLoaderRoute: typeof EducacionSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/inscripciones/$tipo': {
+      id: '/inscripciones/$tipo'
+      path: '/inscripciones/$tipo'
+      fullPath: '/inscripciones/$tipo'
+      preLoaderRoute: typeof InscripcionesTipoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/activities/$slug': {
+      id: '/api/activities/$slug'
+      path: '/$slug'
+      fullPath: '/api/activities/$slug'
+      preLoaderRoute: typeof ApiActivitiesSlugRouteImport
+      parentRoute: typeof ApiActivitiesRoute
+    }
+    '/api/admin/exhibitor-projects': {
+      id: '/api/admin/exhibitor-projects'
+      path: '/api/admin/exhibitor-projects'
+      fullPath: '/api/admin/exhibitor-projects'
+      preLoaderRoute: typeof ApiAdminExhibitorProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/files': {
+      id: '/api/admin/files'
+      path: '/api/admin/files'
+      fullPath: '/api/admin/files'
+      preLoaderRoute: typeof ApiAdminFilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/registrations': {
+      id: '/api/admin/registrations'
+      path: '/api/admin/registrations'
+      fullPath: '/api/admin/registrations'
+      preLoaderRoute: typeof ApiAdminRegistrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/school-talk-requests': {
+      id: '/api/admin/school-talk-requests'
+      path: '/api/admin/school-talk-requests'
+      fullPath: '/api/admin/school-talk-requests'
+      preLoaderRoute: typeof ApiAdminSchoolTalkRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/stats': {
+      id: '/api/admin/stats'
+      path: '/api/admin/stats'
+      fullPath: '/api/admin/stats'
+      preLoaderRoute: typeof ApiAdminStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/session': {
+      id: '/api/auth/session'
+      path: '/api/auth/session'
+      fullPath: '/api/auth/session'
+      preLoaderRoute: typeof ApiAuthSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/events/$slug': {
+      id: '/api/events/$slug'
+      path: '/$slug'
+      fullPath: '/api/events/$slug'
+      preLoaderRoute: typeof ApiEventsSlugRouteImport
+      parentRoute: typeof ApiEventsRoute
+    }
+    '/api/admin/authorizations/$id': {
+      id: '/api/admin/authorizations/$id'
+      path: '/api/admin/authorizations/$id'
+      fullPath: '/api/admin/authorizations/$id'
+      preLoaderRoute: typeof ApiAdminAuthorizationsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/exhibitor-projects/$id': {
+      id: '/api/admin/exhibitor-projects/$id'
+      path: '/$id'
+      fullPath: '/api/admin/exhibitor-projects/$id'
+      preLoaderRoute: typeof ApiAdminExhibitorProjectsIdRouteImport
+      parentRoute: typeof ApiAdminExhibitorProjectsRoute
+    }
+    '/api/admin/files/$id': {
+      id: '/api/admin/files/$id'
+      path: '/$id'
+      fullPath: '/api/admin/files/$id'
+      preLoaderRoute: typeof ApiAdminFilesIdRouteImport
+      parentRoute: typeof ApiAdminFilesRoute
+    }
+    '/api/admin/registrations/$id': {
+      id: '/api/admin/registrations/$id'
+      path: '/$id'
+      fullPath: '/api/admin/registrations/$id'
+      preLoaderRoute: typeof ApiAdminRegistrationsIdRouteImport
+      parentRoute: typeof ApiAdminRegistrationsRoute
+    }
+    '/api/admin/school-talk-requests/$id': {
+      id: '/api/admin/school-talk-requests/$id'
+      path: '/$id'
+      fullPath: '/api/admin/school-talk-requests/$id'
+      preLoaderRoute: typeof ApiAdminSchoolTalkRequestsIdRouteImport
+      parentRoute: typeof ApiAdminSchoolTalkRequestsRoute
     }
   }
 }
@@ -166,12 +644,116 @@ const ActividadesRouteWithChildren = ActividadesRoute._addFileChildren(
   ActividadesRouteChildren,
 )
 
+interface AdminRouteChildren {
+  AdminLoginRoute: typeof AdminLoginRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminLoginRoute: AdminLoginRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface ApiActivitiesRouteChildren {
+  ApiActivitiesSlugRoute: typeof ApiActivitiesSlugRoute
+}
+
+const ApiActivitiesRouteChildren: ApiActivitiesRouteChildren = {
+  ApiActivitiesSlugRoute: ApiActivitiesSlugRoute,
+}
+
+const ApiActivitiesRouteWithChildren = ApiActivitiesRoute._addFileChildren(
+  ApiActivitiesRouteChildren,
+)
+
+interface ApiEventsRouteChildren {
+  ApiEventsSlugRoute: typeof ApiEventsSlugRoute
+}
+
+const ApiEventsRouteChildren: ApiEventsRouteChildren = {
+  ApiEventsSlugRoute: ApiEventsSlugRoute,
+}
+
+const ApiEventsRouteWithChildren = ApiEventsRoute._addFileChildren(
+  ApiEventsRouteChildren,
+)
+
+interface ApiAdminExhibitorProjectsRouteChildren {
+  ApiAdminExhibitorProjectsIdRoute: typeof ApiAdminExhibitorProjectsIdRoute
+}
+
+const ApiAdminExhibitorProjectsRouteChildren: ApiAdminExhibitorProjectsRouteChildren =
+  {
+    ApiAdminExhibitorProjectsIdRoute: ApiAdminExhibitorProjectsIdRoute,
+  }
+
+const ApiAdminExhibitorProjectsRouteWithChildren =
+  ApiAdminExhibitorProjectsRoute._addFileChildren(
+    ApiAdminExhibitorProjectsRouteChildren,
+  )
+
+interface ApiAdminFilesRouteChildren {
+  ApiAdminFilesIdRoute: typeof ApiAdminFilesIdRoute
+}
+
+const ApiAdminFilesRouteChildren: ApiAdminFilesRouteChildren = {
+  ApiAdminFilesIdRoute: ApiAdminFilesIdRoute,
+}
+
+const ApiAdminFilesRouteWithChildren = ApiAdminFilesRoute._addFileChildren(
+  ApiAdminFilesRouteChildren,
+)
+
+interface ApiAdminRegistrationsRouteChildren {
+  ApiAdminRegistrationsIdRoute: typeof ApiAdminRegistrationsIdRoute
+}
+
+const ApiAdminRegistrationsRouteChildren: ApiAdminRegistrationsRouteChildren = {
+  ApiAdminRegistrationsIdRoute: ApiAdminRegistrationsIdRoute,
+}
+
+const ApiAdminRegistrationsRouteWithChildren =
+  ApiAdminRegistrationsRoute._addFileChildren(
+    ApiAdminRegistrationsRouteChildren,
+  )
+
+interface ApiAdminSchoolTalkRequestsRouteChildren {
+  ApiAdminSchoolTalkRequestsIdRoute: typeof ApiAdminSchoolTalkRequestsIdRoute
+}
+
+const ApiAdminSchoolTalkRequestsRouteChildren: ApiAdminSchoolTalkRequestsRouteChildren =
+  {
+    ApiAdminSchoolTalkRequestsIdRoute: ApiAdminSchoolTalkRequestsIdRoute,
+  }
+
+const ApiAdminSchoolTalkRequestsRouteWithChildren =
+  ApiAdminSchoolTalkRequestsRoute._addFileChildren(
+    ApiAdminSchoolTalkRequestsRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ActividadesRoute: ActividadesRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
   EquipoRoute: EquipoRoute,
+  ApiActivitiesRoute: ApiActivitiesRouteWithChildren,
+  ApiEventsRoute: ApiEventsRouteWithChildren,
+  ApiExhibitorProjectsRoute: ApiExhibitorProjectsRoute,
+  ApiHealthRoute: ApiHealthRoute,
+  ApiRegistrationsRoute: ApiRegistrationsRoute,
+  ApiSchoolTalkRequestsRoute: ApiSchoolTalkRequestsRoute,
   EducacionSlugRoute: EducacionSlugRoute,
+  InscripcionesTipoRoute: InscripcionesTipoRoute,
   EducacionIndexRoute: EducacionIndexRoute,
+  ApiAdminExhibitorProjectsRoute: ApiAdminExhibitorProjectsRouteWithChildren,
+  ApiAdminFilesRoute: ApiAdminFilesRouteWithChildren,
+  ApiAdminRegistrationsRoute: ApiAdminRegistrationsRouteWithChildren,
+  ApiAdminSchoolTalkRequestsRoute: ApiAdminSchoolTalkRequestsRouteWithChildren,
+  ApiAdminStatsRoute: ApiAdminStatsRoute,
+  ApiAuthLoginRoute: ApiAuthLoginRoute,
+  ApiAuthLogoutRoute: ApiAuthLogoutRoute,
+  ApiAuthSessionRoute: ApiAuthSessionRoute,
+  ApiAdminAuthorizationsIdRoute: ApiAdminAuthorizationsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

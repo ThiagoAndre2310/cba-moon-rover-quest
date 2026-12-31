@@ -15,7 +15,7 @@ const CULTURE = [
 export function Roster() {
   return (
     <>
-      <section id="integrantes" className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-40">
+      <section id="integrantes" className="team-atmosphere relative overflow-hidden py-24 sm:py-32 lg:py-40">
         <div aria-hidden="true" className="absolute top-0 right-0 hidden h-[70%] w-[30%] bg-gradient-sky lg:block" />
         <div className="relative mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -36,7 +36,7 @@ export function Roster() {
             {TEAM_MEMBERS.map((member, index) => (
               <li key={member.name}>
                 <Reveal delay={(index % 6) * 50} className="h-full">
-                  <article className="group relative flex h-full min-h-64 flex-col overflow-hidden rounded-tl-[2rem] rounded-br-[2rem] border border-navy/12 bg-white p-5 shadow-[0_12px_40px_-36px_var(--navy)] transition-[transform,border-color,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:border-azure/45 hover:shadow-float sm:p-6">
+                  <article className="soft-card group relative flex h-full min-h-64 flex-col overflow-hidden rounded-tl-[2rem] rounded-br-[2rem] border border-navy/12 bg-white p-5 hover:border-azure/45 sm:p-6">
                     <div className="flex items-start justify-between gap-4">
                       <span className="eyebrow text-azure">Integrante del equipo · {String(index + 1).padStart(2, "0")}</span>
                       {member.photo ? <img src={member.photo} alt={`${member.name} portrait`} width={64} height={64} loading="lazy" className="size-14 shrink-0 rounded-full object-cover ring-2 ring-sky" /> : <span aria-label={`${member.name} initials`} className="grid size-12 shrink-0 place-items-center rounded-full bg-sky font-mono text-sm font-medium text-navy ring-1 ring-inset ring-azure/20">{initials(member.name)}</span>}

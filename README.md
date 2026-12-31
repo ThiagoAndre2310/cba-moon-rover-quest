@@ -1,106 +1,40 @@
-# Cba Moon Rover Quest
+# CBA NASA HERC
 
-Actúa como un equipo de élite compuesto por:
+Sitio educativo y de ingeniería sobre exploración espacial, divulgación científica y participación estudiantil. La aplicación usa React 19, TanStack Start, TypeScript, Tailwind CSS 4 y un backend Node.js/TanStack Start conectado a PostgreSQL mediante `pg`.
 
-- Creative Director especializado en experiencias digitales.
-- Senior UI/UX Designer.
-- Senior Frontend Architect.
-- Experto en diseño web aeroespacial.
-- Motion Designer especializado en animaciones web.
-- Desarrollador especializado en React y TypeScript.
+## Desarrollo local
 
-PROYECTO: CBA NASA HERC.
-
-CONTEXTO:
-
-CBA NASA HERC es un proyecto educativo y de ingeniería relacionado con NASA Human Exploration Rover Challenge. Su propósito es combinar ingeniería, exploración espacial, educación STEM, divulgación científica y participación estudiantil.
-
-La plataforma debe representar tanto el desafío de ingeniería como el componente educativo y de divulgación.
-
-OBJETIVO:
-
-Crear una página web excepcional, moderna, inmersiva y profesional. Quiero un resultado comparable visualmente con las mejores páginas de universidades tecnológicas, laboratorios de innovación, organizaciones aeroespaciales y empresas tecnológicas.
-
-No quiero una plantilla genérica ni una página que parezca generada automáticamente por IA.
-
-DIRECCIÓN ARTÍSTICA:
-
-- Estética aeroespacial, científica y tecnológica.
-- Diseño premium y contemporáneo.
-- Azul navy profundo #102A56.
-- Azul profundo #174A8B.
-- Azul medio #3478C8.
-- Celeste claro #DCEBFF.
-- Blanco para contraste.
-- Tipografía Poppins o una alternativa equivalente.
-- Composiciones editoriales y asimétricas.
-- Profundidad visual y excelente jerarquía tipográfica.
-
-RECURSOS VISUALES:
-
-Utiliza fotografías de alta calidad relacionadas con:
-
-- NASA Human Exploration Rover Challenge.
-- Rovers y vehículos de exploración.
-- Ingeniería mecánica.
-- Diseño CAD.
-- Estudiantes trabajando en laboratorios.
-- Robótica.
-- Física y experimentación.
-- Exploración espacial.
-
-No utilices logotipos oficiales de NASA ni afirmes que el proyecto es oficialmente patrocinado o respaldado por NASA. La identidad debe ser propia y respetar las marcas registradas.
-
-EXPERIENCIA VISUAL:
-
-Quiero:
-
-- Hero section cinematográfica.
-- Imágenes grandes y envolventes.
-- Composiciones con elementos superpuestos.
-- Gradientes sofisticados.
-- Animaciones de entrada.
-- Parallax moderado.
-- Microinteracciones.
-- Transiciones fluidas.
-- Efectos hover avanzados.
-- Elementos gráficos inspirados en planos técnicos, trayectorias orbitales y sistemas de ingeniería.
-- Navegación moderna.
-- Diseño responsive.
-
-REGLAS IMPORTANTES:
-
-No abuses de las tarjetas rectangulares.
-No repitas la misma composición en todas las secciones.
-No utilices emojis como sustitutos de iconografía profesional.
-No llenes la página de efectos innecesarios.
-No sacrifiques legibilidad por estética.
-
-Primero quiero que desarrolles la identidad visual y una página de inicio excepcional.
-
-Todavía no desarrolles backend, autenticación ni bases de datos.
-
-Prioriza la calidad visual, la composición, la fotografía, la tipografía y la experiencia de navegación.
-
-Antes de finalizar, verifica el funcionamiento responsive.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0b38035c-0205-45a3-91ad-8bf39bf3d3f9).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requisitos: Node.js 22.12 o posterior, npm y Docker Desktop.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
+Copy-Item .env.example .env
+# Reemplaza los valores de desarrollo locales indicados en .env.example.
+npm run db:up
+npm run db:migrate
+npm run auth:bootstrap -- admin@tu-dominio.com
 npm run dev
 ```
+
+La cuenta administrativa se crea localmente con una contraseña introducida de forma interactiva. No hay registro público de cuentas. Consulta [docs/local-database.md](docs/local-database.md) para semillas, persistencia, sesiones y verificaciones.
+
+## Build y comprobaciones
+
+```sh
+npm run build
+npm run db:check
+npm run auth:verify -- http://127.0.0.1:5197/cba-moon-rover-quest
+npm run api:verify -- http://127.0.0.1:5197/cba-moon-rover-quest
+```
+
+Las rutas y permisos de API están en [docs/api.md](docs/api.md); los formularios, estados y verificación local están en [docs/registrations.md](docs/registrations.md). Las migraciones versionadas del esquema propio están en `server/db/migrations/`.
+
+## Datos y servicios externos
+
+El checkout no contiene una exportación verificable de la base de datos de ningún servicio externo. No se han importado datos remotos. Para migrar registros reales, primero hace falta obtener una copia de seguridad exportada desde el proveedor, revisar su integridad y preparar un mapeo hacia el esquema PostgreSQL de esta aplicación.
+
+No hay integración activa de autenticación o almacenamiento de archivos de un proveedor externo. La autenticación y las sesiones usan PostgreSQL local. La tabla `private_files` solo contiene metadatos; no hay endpoints de carga/descarga ni almacenamiento privado implementados.
+
+## Despliegue
+
+El workflow existente de GitHub Pages solo publica `dist/client`; no ejecuta las funciones del servidor ni permite usar la API, las sesiones o PostgreSQL. El build genera artefactos de cliente y servidor, pero el destino de producción debe ofrecer un runtime compatible con Node.js y PostgreSQL. No se ha configurado ni desplegado un hosting de producción.

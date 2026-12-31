@@ -58,7 +58,7 @@ function EducationPage() {
         eyebrow="Lleva la ingeniería de rovers a tu aula"
         title={
           <>
-            El aprendizaje comienza <span className="font-semibold">with una pregunta.</span>
+            El aprendizaje comienza <span className="font-semibold">con una pregunta.</span>
           </>
         }
         body="Cuéntanos sobre tu colegio, grupo o evento y coordinaremos una actividad adecuada."

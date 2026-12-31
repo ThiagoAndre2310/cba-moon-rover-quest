@@ -4,7 +4,7 @@ import { ArrowUpRight, CalendarDays, Check, Clock3, MapPin } from "lucide-react"
 import { Flip } from "gsap/Flip";
 import { gsap } from "gsap";
 
-import { filterActivityEvents, EVENTS, formatEventDate, getActivityStatus, localDateKey, splitEvents, type ActivityEvent } from "./data";
+import { filterActivityEvents, EVENTS, formatEventDateRange, getActivityStatus, localDateKey, splitEvents, type ActivityEvent } from "./data";
 import { motionEase, prefersReducedMotion, registerMotionPlugins } from "@/lib/motion";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
@@ -24,7 +24,7 @@ function EventCard({ event, today, featured = false }: { event: ActivityEvent; t
       <Link
         to="/actividades/$slug"
         params={{ slug: event.slug }}
-        className="group block h-full overflow-hidden rounded-tl-[2.4rem] rounded-br-[2.4rem] border border-navy/12 bg-white shadow-[0_18px_70px_-54px_var(--navy)] transition-[border-color,box-shadow] duration-500 hover:border-azure/45 hover:shadow-float focus-visible:outline-2 focus-visible:outline-azure"
+        className="soft-card group block h-full overflow-hidden rounded-tl-[2.4rem] rounded-br-[2.4rem] border border-navy/12 bg-white hover:border-azure/45 focus-visible:outline-2 focus-visible:outline-azure focus-visible:outline-offset-4"
       >
         <div className={`relative overflow-hidden ${featured ? "aspect-[16/8] sm:aspect-[16/7]" : "aspect-[4/3]"}`}>
           <img
@@ -49,7 +49,7 @@ function EventCard({ event, today, featured = false }: { event: ActivityEvent; t
             <span aria-hidden="true" className="size-1 rounded-full bg-navy/30" />
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <CalendarDays aria-hidden="true" className="size-3.5" />
-              {event.date ? <time dateTime={event.date}>{formatEventDate(event.date)}</time> : event.dateNote}
+              {event.date ? <time dateTime={event.date}>{formatEventDateRange(event.date, event.dateEnd)}</time> : event.dateNote}
             </span>
           </div>
           <h3 className={`mt-4 font-semibold leading-tight tracking-tight text-navy ${featured ? "text-3xl sm:text-4xl lg:text-5xl" : "text-xl sm:text-2xl"}`}>
@@ -153,7 +153,7 @@ export function Agenda() {
   const clearCategory = () => selectCategory("Todas");
 
   return (
-    <section id="agenda" className="relative isolate overflow-hidden bg-background py-24 sm:py-32 lg:py-40">
+    <section id="agenda" className="activities-atmosphere relative isolate overflow-hidden py-24 sm:py-32 lg:py-40">
       <div aria-hidden="true" className="absolute top-0 right-0 -z-10 hidden h-[70%] w-[30%] bg-gradient-sky lg:block" />
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">

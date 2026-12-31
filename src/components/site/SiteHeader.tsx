@@ -43,7 +43,7 @@ export function SiteHeader() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 text-primary-foreground transition-[background-color,backdrop-filter,border-color] duration-500",
           scrolled || open
-            ? "border-b border-primary-foreground/10 bg-ink/92 backdrop-blur-xl"
+            ? "glass-rail border-b border-primary-foreground/10 bg-ink/82 backdrop-blur-xl"
             : "border-b border-transparent",
         )}
       >
@@ -107,7 +107,7 @@ export function SiteHeader() {
         <span
           ref={progressRef}
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-glow"
+          className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-glow shadow-[0_0_14px_color-mix(in_oklab,var(--glow)_75%,transparent)]"
         />
       </header>
 
