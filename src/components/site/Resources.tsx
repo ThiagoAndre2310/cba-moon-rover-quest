@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { RESOURCES } from "./data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
-import { EducationalVideos } from "./EducationalVideos";
 
 const PLANNED = [
   {
@@ -22,7 +21,10 @@ const PLANNED = [
 
 export function Resources() {
   return (
-    <section id="recursos" className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-40">
+    <section
+      id="recursos"
+      className="relative overflow-hidden bg-background py-24 sm:py-32 lg:py-40"
+    >
       <div
         aria-hidden="true"
         className="absolute top-0 left-0 hidden h-full w-[28%] bg-gradient-sky lg:block"
@@ -80,7 +82,9 @@ export function Resources() {
                   <Reveal delay={index * 70}>
                     <div className="grid gap-3 border-t border-dashed border-navy/25 py-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6">
                       <div className="min-w-0">
-                        <h3 className="text-2xl font-medium tracking-tight text-navy">{item.kind}</h3>
+                        <h3 className="text-2xl font-medium tracking-tight text-navy">
+                          {item.kind}
+                        </h3>
                         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
                           {item.description}
                         </p>
@@ -95,9 +99,6 @@ export function Resources() {
             </ul>
           )}
         </div>
-      </div>
-      <div className="relative mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
-        <EducationalVideos />
       </div>
     </section>
   );

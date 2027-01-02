@@ -19,7 +19,7 @@ El catálogo público y PostgreSQL comparten estas convocatorias abiertas, sin l
 - Científico por un Día: 13 de febrero de 2027, desde las 14:30.
 - Feria STEM: 18 y 19 de febrero de 2027. Horario publicado: 09:00–12:00 y 14:30–18:00.
 
-Las propuestas expositoras de la Feria STEM quedan recibidas para revisión. Las charlas de cine conservan el estado cerrado indicado por el contenido actual; las charlas en el colegio siguen siendo solicitudes institucionales.
+Las propuestas expositoras de la Feria STEM quedan recibidas para revisión. En el catálogo normal las charlas de cine no tienen una convocatoria confirmada; `npm run db:seed` añade una sesión ficticia `PRUEBA LOCAL` con fecha confirmada y registro abierto, únicamente para desarrollo. Las charlas en el colegio siguen siendo solicitudes institucionales.
 
 Charlas en el colegio es una solicitud institucional, por eso puede enviarse sin que exista una sesión pública. El mensaje de éxito confirma únicamente que la solicitud se guardó; no confirma una visita ni una fecha.
 
@@ -44,7 +44,7 @@ Charlas en el colegio es una solicitud institucional, por eso puede enviarse sin
 
 1. Sigue [la guía de base de datos local](local-database.md) y deja PostgreSQL y el servidor de desarrollo activos.
 2. Abre `/actividades` y selecciona una tarjeta. Las rutas de formulario también pueden abrirse directamente.
-3. Ejecuta `npm run db:seed` para sincronizar las dos convocatorias confirmadas del catálogo local y conservar tres ejemplos de borrador. Científico por un Día y Feria STEM quedarán seleccionables; las charlas de cine seguirán cerradas hasta que el equipo confirme que su registro está habilitado.
+3. Ejecuta `npm run db:seed` para sincronizar las convocatorias confirmadas y crear una sesión de cine rotulada como ficticia para la demo local. Científico por un Día, cine y Feria STEM quedarán seleccionables; no publiques esa sesión de cine fuera del entorno local.
 4. Ejecuta `npm run api:verify -- http://127.0.0.1:5197/cba-moon-rover-quest`. El script cubre participantes múltiples, cine individual, visitante STEM grupal, solicitudes escolares, equipos expositores, idempotencia, privacidad, permisos y cambios de estado. Borra sus filas de prueba al finalizar.
 5. Inicia sesión en `/admin/login` con la cuenta creada por el bootstrap local y consulta `/admin` para ver registros reales guardados.
 

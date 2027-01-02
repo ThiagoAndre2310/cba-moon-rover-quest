@@ -317,6 +317,14 @@ function AdminHomePage() {
               </button>
             </div>
           </div>
+          {import.meta.env.DEV ? (
+            <p
+              className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
+              role="note"
+            >
+              Entorno local de demostración: todos los registros de esta base deben ser ficticios.
+            </p>
+          ) : null}
           <nav aria-label="Secciones del panel" className="mt-7 flex flex-wrap gap-2">
             <SectionButton active={section === "overview"} onClick={() => showSection("overview")}>
               Resumen
@@ -352,12 +360,18 @@ function AdminHomePage() {
             ) : null}
           </nav>
           {message ? (
-            <p className="mt-5 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-950" role="status">
+            <p
+              className="fade-in mt-5 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-950"
+              role="status"
+            >
               {message}
             </p>
           ) : null}
           {error ? (
-            <p className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-destructive" role="alert">
+            <p
+              className="fade-in mt-5 rounded-xl bg-red-50 p-3 text-sm text-destructive"
+              role="alert"
+            >
               {error}
             </p>
           ) : null}

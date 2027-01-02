@@ -12,12 +12,91 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { useRef } from "react";
 import { gsap } from "gsap";
+import Lenis from "lenis";
 
 import appCss from "../styles.css?url";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
-import { prefersReducedMotion } from "../lib/motion";
+import {
+  getScrollTrigger,
+  prefersReducedMotion,
+  refreshMotion,
+  registerMotionPlugins,
+} from "../lib/motion";
 import { withBaseUrl } from "../lib/base-url";
+
+function MotionRuntime() {
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let disposed = false;
+    let lenis: Lenis | undefined;
+    let scrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger | undefined;
+    const tick = (time: number) => lenis?.raf(time * 1000);
+
+    const stopLenis = () => {
+      if (!lenis) return;
+      if (scrollTrigger) lenis.off("scroll", scrollTrigger.update);
+      lenis.destroy();
+      lenis = undefined;
+      gsap.ticker.remove(tick);
+      gsap.ticker.lagSmoothing(500, 33);
+    };
+
+    const syncPreference = () => {
+      if (preference.matches && !import.meta.env.DEV) {
+        stopLenis();
+        return;
+      }
+      if (!scrollTrigger || lenis) return;
+      lenis = new Lenis({ autoRaf: false, anchors: true });
+      lenis.on("scroll", scrollTrigger.update);
+      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.add(tick);
+    };
+
+    void registerMotionPlugins().then((ready) => {
+      if (disposed || !ready) return;
+      scrollTrigger = getScrollTrigger();
+      syncPreference();
+      refreshMotion();
+    });
+
+    const content = document.getElementById("contenido");
+    const resizeObserver =
+      content && "ResizeObserver" in window ? new ResizeObserver(() => refreshMotion()) : undefined;
+    if (content) resizeObserver?.observe(content);
+
+    const mutationObserver =
+      content && "MutationObserver" in window
+        ? new MutationObserver(() => refreshMotion())
+        : undefined;
+    if (content) mutationObserver?.observe(content, { childList: true, subtree: true });
+
+    const refreshForLoadedAsset = (event: Event) => {
+      if (event.target instanceof HTMLImageElement || event.target instanceof HTMLVideoElement) {
+        refreshMotion();
+      }
+    };
+
+    document.addEventListener("load", refreshForLoadedAsset, true);
+    window.addEventListener("load", refreshMotion, { once: true });
+    window.addEventListener("resize", refreshMotion, { passive: true });
+    preference.addEventListener("change", syncPreference);
+
+    return () => {
+      disposed = true;
+      preference.removeEventListener("change", syncPreference);
+      document.removeEventListener("load", refreshForLoadedAsset, true);
+      window.removeEventListener("load", refreshMotion);
+      window.removeEventListener("resize", refreshMotion);
+      resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
+      stopLenis();
+    };
+  }, []);
+
+  return null;
+}
 
 function RouteMotion({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -26,13 +105,122 @@ function RouteMotion({ children }: { children: ReactNode }) {
   useEffect(() => {
     const content = contentRef.current;
     if (!content || prefersReducedMotion()) return;
-    const context = gsap.context(() => {
-      gsap.fromTo(content, { autoAlpha: 0.82, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out", clearProps: "transform,opacity,visibility" });
-    }, content);
-    return () => context.revert();
+    let disposed = false;
+    let refreshFrame = 0;
+    let context: gsap.Context | undefined;
+    void registerMotionPlugins().then((ready) => {
+      if (disposed) return;
+      const scrollTrigger = ready ? getScrollTrigger() : undefined;
+      context = gsap.context(() => {
+        gsap.fromTo(
+          content,
+          { autoAlpha: 0.42, y: 38, scale: 0.976 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.88,
+            ease: "power3.out",
+            immediateRender: false,
+            clearProps: "transform,opacity,visibility",
+          },
+        );
+
+        if (scrollTrigger) {
+          content
+            .querySelectorAll<HTMLElement>("section:not([data-motion-static])")
+            .forEach((section, index) => {
+              if (index === 0) return;
+              gsap.fromTo(
+                section,
+                { autoAlpha: 0.34, y: 66, scale: 0.968 },
+                {
+                  autoAlpha: 1,
+                  y: 0,
+                  scale: 1,
+                  duration: 1.08,
+                  ease: "power3.out",
+                  immediateRender: false,
+                  clearProps: "transform,opacity,visibility",
+                  scrollTrigger: { trigger: section, start: "top 86%", once: true },
+                },
+              );
+
+              const headings = Array.from(section.querySelectorAll<HTMLElement>("h2, h3")).filter(
+                (heading) => heading.closest("section") === section && !heading.closest(".reveal"),
+              );
+              if (headings.length) {
+                gsap.fromTo(
+                  headings,
+                  { autoAlpha: 0, y: 40 },
+                  {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.88,
+                    stagger: 0.16,
+                    ease: "power3.out",
+                    immediateRender: false,
+                    clearProps: "transform,opacity,visibility",
+                    scrollTrigger: { trigger: section, start: "top 78%", once: true },
+                  },
+                );
+              }
+
+              const cards = Array.from(
+                section.querySelectorAll<HTMLElement>(".soft-card, [data-motion-card]"),
+              ).filter((card) => card.closest("section") === section && !card.closest(".reveal"));
+              const firstCard = cards[0];
+              if (firstCard) {
+                gsap.fromTo(
+                  cards,
+                  { autoAlpha: 0, y: 44, scale: 0.94 },
+                  {
+                    autoAlpha: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.84,
+                    stagger: 0.14,
+                    ease: "power3.out",
+                    immediateRender: false,
+                    clearProps: "transform,opacity,visibility",
+                    scrollTrigger: { trigger: firstCard, start: "top 88%", once: true },
+                  },
+                );
+              }
+            });
+
+          content.querySelectorAll<HTMLElement>("figure, [data-story-image]").forEach((image) => {
+            if (image.closest(".reveal")) return;
+            gsap.fromTo(
+              image,
+              { clipPath: "inset(12% 10% 12% 10%)", scale: 1.055 },
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                scale: 1,
+                duration: 1.24,
+                ease: "power3.out",
+                immediateRender: false,
+                clearProps: "clipPath,transform",
+                scrollTrigger: { trigger: image, start: "top 88%", once: true },
+              },
+            );
+          });
+        }
+      }, content);
+      refreshFrame = window.requestAnimationFrame(() => refreshMotion());
+    });
+    return () => {
+      disposed = true;
+      if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+      context?.revert();
+    };
   }, [pathname]);
 
-  return <div ref={contentRef} className="route-motion">{children}</div>;
+  return (
+    <div ref={contentRef} className="route-motion">
+      {children}
+    </div>
+  );
 }
 
 function NotFoundComponent() {
@@ -104,10 +292,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "CBA HERC" },
-      { name: "description", content: "Equipo estudiantil de ingeniería, exploración espacial y educación STEM." },
+      {
+        name: "description",
+        content: "Equipo estudiantil de ingeniería, exploración espacial y educación STEM.",
+      },
       { name: "author", content: "CBA HERC" },
       { property: "og:title", content: "CBA HERC" },
-      { property: "og:description", content: "Equipo estudiantil de ingeniería, exploración espacial y educación STEM." },
+      {
+        property: "og:description",
+        content: "Equipo estudiantil de ingeniería, exploración espacial y educación STEM.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#102A56" },
@@ -134,7 +328,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" data-motion-preview={import.meta.env.DEV ? "true" : undefined}>
       <head>
         <HeadContent />
       </head>
@@ -159,8 +353,11 @@ function RootComponent() {
         Saltar al contenido
       </a>
       <SiteHeader />
+      <MotionRuntime />
       <main id="contenido">
-        <RouteMotion><Outlet /></RouteMotion>
+        <RouteMotion>
+          <Outlet />
+        </RouteMotion>
       </main>
       <SiteFooter />
     </QueryClientProvider>

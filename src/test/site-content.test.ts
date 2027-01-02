@@ -17,13 +17,19 @@ import {
 import { routeTree } from "@/routeTree.gen";
 
 describe("Site pages", () => {
-  it("has exactly four pages in the menu and each one resolves", () => {
+  it("has exactly four main pages in the menu and each one resolves", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    expect(NAV_ITEMS.map((item) => item.to)).toEqual(["/", "/educacion", "/equipo", "/actividades"]);
+    expect(NAV_ITEMS.map((item) => item.to)).toEqual([
+      "/",
+      "/educacion",
+      "/equipo",
+      "/actividades",
+    ]);
     for (const item of NAV_ITEMS) {
       expect(router.matchRoutes(item.to).at(-1)?.routeId).not.toBe(rootRouteId);
     }
+    expect(router.matchRoutes("/multimedia").at(-1)?.routeId).toBe(rootRouteId);
   });
 });
 
@@ -73,7 +79,9 @@ describe("Activities agenda", () => {
 // Flip this guard only together with real data supplied by the team.
 describe("Team-supplied content", () => {
   it("publishes the supplied member biographies and activity list while leaving unprovided mentors and partners empty", () => {
-    expect([TEAM_MEMBERS, MENTORS, PARTNERS, EVENTS].map((list) => list.length)).toEqual([29, 0, 0, 16]);
+    expect([TEAM_MEMBERS, MENTORS, PARTNERS, EVENTS].map((list) => list.length)).toEqual([
+      29, 0, 0, 16,
+    ]);
     expect(TEAM_MEMBERS.every((member) => member.bio?.trim())).toBe(true);
   });
 });
@@ -93,9 +101,9 @@ describe("Checks on team-supplied entries", () => {
   });
 
   it("flags a day that does not exist, a missing role, a repeated name and a non-https address", () => {
-    expect(
-      contentProblems({ ...empty, events: [eventFixture("D", "2027-02-30")] }),
-    ).toHaveLength(1);
+    expect(contentProblems({ ...empty, events: [eventFixture("D", "2027-02-30")] })).toHaveLength(
+      1,
+    );
     expect(
       contentProblems({ ...empty, members: [{ name: "A", role: " ", area: "diseno" }] }),
     ).toHaveLength(1);
@@ -107,7 +115,12 @@ describe("Checks on team-supplied entries", () => {
 
   it("finds nothing wrong with what the site publishes", () => {
     expect(
-      contentProblems({ members: TEAM_MEMBERS, mentors: MENTORS, partners: PARTNERS, events: EVENTS }),
+      contentProblems({
+        members: TEAM_MEMBERS,
+        mentors: MENTORS,
+        partners: PARTNERS,
+        events: EVENTS,
+      }),
     ).toEqual([]);
   });
 });

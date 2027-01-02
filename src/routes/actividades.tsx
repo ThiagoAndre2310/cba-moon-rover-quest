@@ -8,6 +8,8 @@ import { CallToAction } from "@/components/site/CallToAction";
 import { PageHero } from "@/components/site/PageHero";
 import { RegistrationChoices } from "@/components/site/RegistrationChoices";
 import { SeasonPath } from "@/components/site/SeasonPath";
+import { VideoFeature } from "@/components/site/VideoFeature";
+import { HERC_VIDEO_START_SECONDS, LIBRARY_VIDEOS } from "@/components/site/video-library";
 
 const TITLE = "Actividades y eventos — CBA HERC";
 const DESCRIPTION =
@@ -55,8 +57,17 @@ function ActividadesPage() {
       </PageHero>
       <RegistrationChoices />
       <Agenda />
+      <VideoFeature
+        video={LIBRARY_VIDEOS.find((video) => video.file === "228-135860602_medium.mp4")!}
+        className="my-4"
+      />
       <SeasonPath />
       <ActivityGallery />
+      <VideoFeature
+        video={LIBRARY_VIDEOS.find((video) => video.file === "herc-2024")!}
+        startAtSeconds={HERC_VIDEO_START_SECONDS}
+        className="min-h-[clamp(14rem,30svh,25rem)]"
+      />
       <CallToAction
         eyebrow="Participa"
         title={

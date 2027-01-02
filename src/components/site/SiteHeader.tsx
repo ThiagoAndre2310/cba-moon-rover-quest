@@ -1,6 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { gsap } from "gsap";
 
+import { motionEase, prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import { Wordmark } from "./BrandMark";
@@ -9,8 +11,29 @@ import { NAV_ITEMS } from "./content";
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const pathname = useLocation({ select: (location) => location.pathname });
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || prefersReducedMotion()) return;
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        header,
+        { autoAlpha: 0, y: -14 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.75,
+          ease: motionEase,
+          immediateRender: false,
+          clearProps: "transform,opacity,visibility",
+        },
+      );
+    }, header);
+    return () => context.revert();
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -40,6 +63,7 @@ export function SiteHeader() {
   return (
     <>
       <header
+        ref={headerRef}
         className={cn(
           "fixed inset-x-0 top-0 z-50 text-primary-foreground transition-[background-color,backdrop-filter,border-color] duration-500",
           scrolled || open
@@ -137,8 +161,12 @@ export function SiteHeader() {
                   activeOptions={{ exact: true }}
                   activeProps={{ className: "text-glow" }}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-5 py-5 text-3xl font-light tracking-tight sm:text-4xl"
+                  className="group relative flex items-baseline gap-5 py-5 text-3xl font-light tracking-tight sm:text-4xl"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-1/2 size-1.5 -translate-x-3 -translate-y-1/2 rounded-full bg-glow opacity-0 transition-[opacity,transform] duration-300 group-aria-[current=page]:translate-x-0 group-aria-[current=page]:opacity-100"
+                  />
                   <span className="font-mono text-xs text-glow">0{index + 1}</span>
                   {item.title}
                 </Link>

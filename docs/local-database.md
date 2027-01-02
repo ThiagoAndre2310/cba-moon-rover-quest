@@ -19,7 +19,7 @@ El backend local usa PostgreSQL en Docker y el driver `pg` desde código de serv
 7. Inicia TanStack Start: `npm run dev`.
 8. Comprueba la conexión del backend en `http://localhost:5173/cba-moon-rover-quest/api/health` (usa el puerto que muestre Vite si está ocupado) y el acceso en `/cba-moon-rover-quest/admin/login`.
 
-Las semillas crean un colegio y tres eventos `PRUEBA LOCAL` en borrador, además de las convocatorias confirmadas de Científico por un Día (13 de febrero de 2027) y Feria STEM (18 y 19 de febrero de 2027), abiertas sin límite de cupos. No se crea una cuenta administrativa ni se inventan credenciales.
+Las semillas crean un colegio, dos eventos `PRUEBA LOCAL` en borrador y una charla en el cine ficticia, publicada y abierta solo para probar el formulario local. También sincronizan las convocatorias confirmadas de Científico por un Día (13 de febrero de 2027) y Feria STEM (18 y 19 de febrero de 2027), abiertas sin límite de cupos. No se crea una cuenta administrativa ni se inventan credenciales. No uses esta semilla en un entorno público.
 
 ## Persistencia y reinicio
 

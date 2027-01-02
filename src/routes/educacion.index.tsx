@@ -6,6 +6,8 @@ import { LearningTracks } from "@/components/site/LearningTracks";
 import { Outreach } from "@/components/site/Outreach";
 import { PageHero } from "@/components/site/PageHero";
 import { Resources } from "@/components/site/Resources";
+import { VideoFeature } from "@/components/site/VideoFeature";
+import { LIBRARY_VIDEOS } from "@/components/site/video-library";
 import { withBaseUrl } from "@/lib/base-url";
 
 const hubImage = withBaseUrl("/assets/nasa/education/cadre-mini-rover-rock.webp");
@@ -51,8 +53,13 @@ function EducationPage() {
           Ver los 10 artículos
         </ActionLink>
       </PageHero>
+      <VideoFeature video={LIBRARY_VIDEOS.find((video) => video.file === "256756_medium.mp4")!} />
       <Outreach />
       <LearningTracks />
+      <VideoFeature
+        video={LIBRARY_VIDEOS.find((video) => video.file === "262188_medium.mp4")!}
+        className="min-h-[clamp(14rem,30svh,25rem)]"
+      />
       <Resources />
       <CallToAction
         eyebrow="Lleva la ingeniería de rovers a tu aula"

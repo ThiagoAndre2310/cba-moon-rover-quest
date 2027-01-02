@@ -1,0 +1,89 @@
+﻿# Inventario audiovisual de CBA NASA HERC
+
+Revisión local: 1 de enero de 2027. Se inspeccionaron recursivamente `src/assets/` y `public/`. Tamaños en bytes; dimensiones leídas de los archivos locales. El inventario incluye recursos sin asignar y copias originales que no se sirven en la interfaz.
+
+## Resumen
+
+- 38 imágenes raster, 1 favicon SVG y 15 archivos MP4 físicos.
+- 12 clips numerados distintos en `public/videos/`; uno tiene copia duplicada. Hay dos variantes del video HERC 2024.
+- 7 videos con contenido identificado se integran en Inicio, Equipo, Actividades o artículos del Hub Educativo. Seis clips numerados quedan sin asignar porque su contenido no está verificado.
+- Los 4 JPG optimizados de actividades se usan en las tarjetas/eventos. Los originales de alta resolución siguen en `public/videos/posters/`.
+- La copia `262188_medium (1).mp4` tiene el mismo tamaño y SHA-256 que `262188_medium.mp4`; se conserva, pero la interfaz usa solo el segundo.
+- `src/assets/rover-terreno-loop.mp4.asset.json` es un manifiesto sin archivo MP4 correspondiente; no se usa. No se eliminó ningún recurso original.
+- Los MP4 están en contenedor MP4 y exponen la marca de códec H.264/AVC en la inspección local. Esto no confirma que cada flujo se reproduzca correctamente: no se declara prueba de decodificación ni reproducción para cada video.
+
+## Videos
+
+| Archivo                                            |        Dimensiones | Tamaño (bytes) | Área y ubicación                                                                                                                                      | Estado                                                                |
+| -------------------------------------------------- | -----------------: | -------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `public/assets/nasa/mission/herc-2024-preview.mp4` |          480 × 270 |     10,618,011 | Inicio: video de fondo silenciado. Equipo: reproductor contextual. Hub: artículo de rovers planetarios.                                               | Servido 200 como `video/mp4`; reproducción no comprobada visualmente. |
+| `public/assets/nasa/mission/herc-2024-mobile.mp4`  |          320 × 180 |      5,648,673 | Variante móvil del video HERC, elegida en cliente en Inicio, Equipo y el artículo de rovers.                                                          | Servido 200 como `video/mp4`; reproducción no comprobada visualmente. |
+| `public/videos/140733-775596128_medium.mp4`        |         1280 × 720 |      8,668,774 | Hub Educativo: artículo de exploración espacial; poster `black-hole.png`.                                                                             | Servido 200 como `video/mp4`; reproducción no comprobada visualmente. |
+| `public/videos/228-135860602_medium.mp4`           |         1280 × 720 |     20,317,613 | Hub Educativo: ingeniería aeroespacial. Actividades: recurso educativo relacionado en Feria STEM; no se presenta como metraje de la feria.            | Servido 200 como `video/mp4`; reproducción no comprobada visualmente. |
+| `public/videos/256756_medium.mp4`                  |        2560 × 1440 |      4,535,777 | Hub Educativo: artículo de exploración espacial; poster `jupiter-probe.png`.                                                                          | Servido 200 como `video/mp4`; reproducción no comprobada visualmente. |
+| `public/videos/2619-865412755_medium.mp4`          |         1280 × 720 |     11,779,938 | Hub Educativo: artículo de exploración espacial; poster `solar-system.png`.                                                                           | Servido 200 como `video/mp4`; reproducción no comprobada visualmente. |
+| `public/videos/262188_medium.mp4`                  | 2731 × 1440 aprox. |      6,270,192 | Hub Educativo: materiales y estructuras. Actividades: recurso educativo relacionado en Científico por un Día; no se presenta como metraje del evento. | Servido 200 como `video/mp4`; reproducción no comprobada visualmente. |
+| `public/videos/308739.mp4`                         |        1920 × 1080 |      4,432,897 | Hub Educativo: artículo de exploración espacial; poster `nebula.png`.                                                                                 | Servido 200 como `video/mp4`; reproducción no comprobada visualmente. |
+| `public/videos/137081-765727884_medium.mp4`        |         1280 × 720 |      7,137,321 | Sin asignar.                                                                                                                                          | Servido 200 como `video/mp4`; contenido por identificar.              |
+| `public/videos/147324-791334109_medium.mp4`        |         1280 × 720 |      4,119,610 | Sin asignar.                                                                                                                                          | Servido 200 como `video/mp4`; contenido por identificar.              |
+| `public/videos/284181.mp4`                         |        1080 × 1920 |     13,246,267 | Sin asignar; video vertical.                                                                                                                          | Servido 200 como `video/mp4`; contenido por identificar.              |
+| `public/videos/5373-183629075_medium.mp4`          |         1280 × 720 |      4,493,130 | Sin asignar.                                                                                                                                          | Servido 200 como `video/mp4`; contenido por identificar.              |
+| `public/videos/55759-503981014_medium.mp4`         |         1280 × 720 |      3,051,508 | Sin asignar.                                                                                                                                          | Servido 200 como `video/mp4`; contenido por identificar.              |
+| `public/videos/71715-539969521_medium.mp4`         |         1280 × 720 |      7,774,116 | Sin asignar.                                                                                                                                          | Servido 200 como `video/mp4`; contenido por identificar.              |
+| `public/videos/262188_medium (1).mp4`              | 2731 × 1440 aprox. |      6,270,192 | Copia exacta del video de microscopio anterior; sin uso en componentes.                                                                               | Servido 200 como `video/mp4`; duplicado conservado.                   |
+
+Los reproductores educativos se crean al pulsar «Cargar reproductor», usan controles, poster y `playsInline`, y no inician audio automáticamente. El video de fondo de Inicio solo se reproduce silenciado; el movimiento reducido lo pausa. Las variantes HERC usan fuentes MP4 tipadas con `media`; se llama a `load()` al cambiar el viewport para reevaluar la fuente.
+
+## Imágenes
+
+| Archivo                                                        | Formato | Dimensiones | Tamaño (bytes) | Área / ubicación                                                                                                              |
+| -------------------------------------------------------------- | ------- | ----------: | -------------: | ----------------------------------------------------------------------------------------------------------------------------- |
+| `src/assets/cad-design.jpg`                                    | JPEG    | 1536 × 1024 |        374,960 | Galería, proceso de diseño y artículo educativo. Se importa desde `@/assets`.                                                 |
+| `src/assets/field-test.jpg`                                    | JPEG    | 1152 × 1440 |        385,974 | Hero de Actividades, Pathways y artículo educativo. Se importa desde `@/assets`.                                              |
+| `src/assets/hero-rover.jpg`                                    | JPEG    | 1792 × 1008 |        522,080 | Galería y artículo educativo. Se importa desde `@/assets`.                                                                    |
+| `src/assets/lunar-horizon.jpg`                                 | JPEG    | 1792 × 1008 |        867,333 | Llamado a la acción de Inicio. Se importa desde `@/assets`.                                                                   |
+| `src/assets/outreach-stem.jpg`                                 | JPEG    | 1536 × 1024 |        439,966 | Divulgación, galería y contenido relacionado con actividades. Se importa desde `@/assets`.                                    |
+| `src/assets/stem-hub.jpg`                                      | JPEG    | 1152 × 1440 |        477,683 | Centro educativo, Pathways y artículo. Se importa desde `@/assets`.                                                           |
+| `src/assets/team-table.jpg`                                    | JPEG    | 1152 × 1440 |        692,471 | Hero de Equipo, Pathways y artículo. No se asigna a una persona. Se importa desde `@/assets`.                                 |
+| `src/assets/wheel-detail.jpg`                                  | JPEG    | 1152 × 1440 |        548,208 | Artículo del Hub Educativo «Física del movimiento y la tracción», junto al apartado de fricción. Se importa desde `@/assets`. |
+| `src/assets/workshop-build.jpg`                                | JPEG    | 1152 × 1440 |        576,148 | Galería de fabricación y artículo educativo. Se importa desde `@/assets`.                                                     |
+| `public/assets/activities/charlas-cine.jpg`                    | JPEG    | 1800 × 1350 |        297,267 | Charlas en el Cine, tarjetas y detalles de eventos asociados.                                                                 |
+| `public/assets/activities/charlas-colegio.jpg`                 | JPEG    | 1800 × 1120 |        203,612 | Charlas en el Colegio, tarjetas y detalles de solicitudes/eventos asociados.                                                  |
+| `public/assets/activities/cientifico-por-un-dia.jpg`           | JPEG    | 1800 × 1200 |        308,083 | Científico por un Día, tarjetas y detalles.                                                                                   |
+| `public/assets/activities/feria-stem.jpg`                      | JPEG    | 1800 × 1013 |        302,888 | Feria STEM, tarjetas y detalles.                                                                                              |
+| `public/assets/nasa/education/aerospace-wind-tunnel.webp`      | WebP    | 1500 × 1001 |        147,744 | Artículo de ingeniería aeroespacial.                                                                                          |
+| `public/assets/nasa/education/artemis-lunar-crater.webp`       | WebP    | 1500 × 1000 |        225,206 | Artículo de exploración lunar.                                                                                                |
+| `public/assets/nasa/education/astrobee-autonomous-robots.webp` | WebP    | 1500 × 1000 |        159,240 | Artículo de robótica autónoma.                                                                                                |
+| `public/assets/nasa/education/cad-3d-coronagraph-system.webp`  | WebP    | 1500 × 1124 |        200,424 | Artículo de CAD y modelado.                                                                                                   |
+| `public/assets/nasa/education/cadre-autonomy-test.webp`        | WebP    |  1500 × 844 |        123,006 | Contenido educativo sobre autonomía.                                                                                          |
+| `public/assets/nasa/education/cadre-mini-rover-rock.webp`      | WebP    |  1500 × 844 |        176,442 | Hero del Hub Educativo.                                                                                                       |
+| `public/assets/nasa/education/planetary-rover-test-yard.webp`  | WebP    | 1500 × 1000 |        199,144 | Artículo de rovers planetarios.                                                                                               |
+| `public/assets/nasa/education/rover-motor-controller.webp`     | WebP    | 1500 × 1001 |        242,132 | Artículo de electrónica y control.                                                                                            |
+| `public/assets/nasa/education/viper-mobility-platform.webp`    | WebP    | 1500 × 1000 |        163,976 | Artículo de ingeniería mecánica.                                                                                              |
+| `public/assets/nasa/mission/mars-rover-twins-jpl.webp`         | WebP    | 1500 × 2000 |        418,040 | Sección Misión.                                                                                                               |
+| `public/assets/nasa/shared/herc-students-rover.webp`           | WebP    | 1500 × 1000 |        326,206 | Poster de Inicio y contenidos HERC.                                                                                           |
+| `public/assets/nasa/shared/mars-yard-rover-mobility-test.webp` | WebP    | 1500 × 1037 |        326,592 | Misión, Equipo y artículo de prototipado.                                                                                     |
+| `public/videos/posters/black-hole.png`                         | PNG     |   960 × 540 |        415,849 | Poster del clip de agujero negro.                                                                                             |
+| `public/videos/posters/jupiter-probe.png`                      | PNG     |   960 × 540 |        278,694 | Poster del clip de Júpiter.                                                                                                   |
+| `public/videos/posters/microscope.png`                         | PNG     |   960 × 540 |        460,058 | Poster del clip de microscopio.                                                                                               |
+| `public/videos/posters/nebula.png`                             | PNG     |   960 × 540 |        697,433 | Poster del clip de nebulosa.                                                                                                  |
+| `public/videos/posters/rocket-launch.png`                      | PNG     |   960 × 540 |        342,376 | Poster del clip de lanzamiento.                                                                                               |
+| `public/videos/posters/solar-system.png`                       | PNG     |   960 × 540 |        204,978 | Poster del clip de órbitas.                                                                                                   |
+| `public/videos/posters/charlas cine.jpg`                       | JPEG    | 2763 × 2072 |        883,648 | Original conservado de Charlas en el Cine; se usa su copia optimizada.                                                        |
+| `public/videos/posters/charlas colegio.jpg`                    | JPEG    | 4839 × 3012 |      2,051,736 | Original conservado de Charlas en el Colegio; se usa su copia optimizada.                                                     |
+| `public/videos/posters/cientifico por un dia.jpg`              | JPEG    | 6784 × 4523 |      5,202,185 | Original conservado de Científico por un Día; se usa su copia optimizada.                                                     |
+| `public/videos/posters/feria stem.jpg`                         | JPEG    | 6240 × 3512 |      3,808,440 | Original conservado de Feria STEM; se usa su copia optimizada.                                                                |
+| `public/videos/posters/feria stem 2.jpg`                       | JPEG    | 3920 × 2827 |      1,757,230 | Sin asignar; no se verificó relación con una actividad concreta.                                                              |
+| `public/videos/posters/hub fuera.jpg`                          | JPEG    | 7680 × 4320 |      3,620,026 | Sin asignar; imagen molecular abstracta sin sección confirmada.                                                               |
+| `public/videos/posters/hub.jpg`                                | JPEG    | 5568 × 3712 |      5,919,995 | Sin asignar; imagen de la Tierra sin ubicación editorial confirmada.                                                          |
+
+`public/favicon.svg` es un SVG vectorial de 416 bytes. Los créditos de los recursos NASA están en `public/assets/nasa/asset-sources.json`.
+
+## Rutas y comprobaciones
+
+- Los archivos de `src/assets/` se importan con alias `@/assets/...`; Vite los resuelve y emite como recursos de build. No se referencian como `/assets/...`.
+- Los archivos de `public/` se sirven desde la raíz configurada de Vite. Las URLs usadas por componentes se construyen con `withBaseUrl`, que respeta `/cba-moon-rover-quest/`.
+- En el servidor local, una comprobación HTTP HEAD de los 44 archivos multimedia de `public/` (imágenes, posters y MP4) devolvió 200; las imágenes recibieron MIME de imagen esperado y todos los MP4 `video/mp4`. El HEAD no verifica decodificación.
+- No se pudo completar una inspección visual reproducible en navegador de todas las rutas; por eso no se afirma que cada video se haya reproducido ni que se hayan descartado errores de decodificación.
+- No se identificaron errores de ruta en el inventario local. Los seis clips sin contenido verificado y las imágenes sin uso editorial confirmado siguen sin asignar.
+- No se encontraron archivos Lottie ni modelos 3D útiles. No se añadieron dependencias ni se alteró el backend, autenticación, base de datos o registros.

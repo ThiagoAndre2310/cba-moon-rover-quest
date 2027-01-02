@@ -24,7 +24,7 @@ try {
     client.release();
   }
   console.log(
-    "Datos locales cargados: tres ejemplos permanecen en borrador y Científico por un Día/Feria STEM tienen convocatorias confirmadas abiertas.",
+    "Datos locales cargados: dos ejemplos permanecen en borrador; las convocatorias confirmadas y el evento ficticio local de cine quedan disponibles.",
   );
 } catch (error) {
   console.error(

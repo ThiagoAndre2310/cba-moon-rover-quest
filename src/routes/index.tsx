@@ -6,6 +6,8 @@ import { Mission } from "@/components/site/Mission";
 import { Pathways } from "@/components/site/Pathways";
 import { Process } from "@/components/site/Process";
 import { RoverSystems } from "@/components/site/RoverSystems";
+import { VideoFeature } from "@/components/site/VideoFeature";
+import { LIBRARY_VIDEOS } from "@/components/site/video-library";
 
 const TITLE = "CBA HERC — Ingeniería que aprende a explorar";
 const DESCRIPTION =
@@ -32,8 +34,15 @@ function Index() {
     <>
       <Hero />
       <Mission />
+      <VideoFeature
+        video={LIBRARY_VIDEOS.find((video) => video.file === "2619-865412755_medium.mp4")!}
+      />
       <RoverSystems />
       <Process />
+      <VideoFeature
+        video={LIBRARY_VIDEOS.find((video) => video.file === "308739.mp4")!}
+        className="min-h-[clamp(14rem,30svh,25rem)]"
+      />
       <Pathways />
       <CallToAction />
     </>

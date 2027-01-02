@@ -18,6 +18,8 @@ npm run dev
 
 La cuenta administrativa se crea localmente con una contraseña introducida de forma interactiva. No hay registro público de cuentas. Consulta [docs/local-database.md](docs/local-database.md) para semillas, persistencia, sesiones y verificaciones.
 
+Para preparar una demostración, sigue [la guía local de presentación](docs/presentation-local.md). Incluye los cuatro formularios, acceso al panel, datos ficticios y limpieza segura.
+
 ## Build y comprobaciones
 
 ```sh

@@ -45,16 +45,26 @@ ON CONFLICT (slug) DO UPDATE SET
 
 INSERT INTO events (
   id, slug, title, description, activity_type, publication_status,
-  registration_status, dates_status, location
+  registration_status, dates_status, starts_at, ends_at, location
 )
 VALUES
   ('00000000-0000-4000-8000-000000000201', 'local-prueba-cientifico-por-un-dia',
    'PRUEBA LOCAL — Científico por un Día (no publicar)', 'Dato ficticio para desarrollo local.',
-   'scientist_day', 'draft', 'not_open', 'unconfirmed', 'Ubicación ficticia'),
+   'scientist_day', 'draft', 'not_open', 'unconfirmed', NULL, NULL, 'Ubicación ficticia'),
   ('00000000-0000-4000-8000-000000000202', 'local-prueba-charla-cine',
-   'PRUEBA LOCAL — Charla en el cine (no publicar)', 'Dato ficticio para desarrollo local.',
-   'cinema_talk', 'draft', 'not_open', 'unconfirmed', 'Ubicación ficticia'),
+   'PRUEBA LOCAL — Charla en el cine (solo demo local)', 'Actividad enteramente ficticia para probar el formulario en desarrollo local.',
+   'cinema_talk', 'published', 'open', 'confirmed', '2027-02-20 15:00:00-04', '2027-02-20 17:00:00-04', 'Ubicación ficticia'),
   ('00000000-0000-4000-8000-000000000203', 'local-prueba-feria-stem',
    'PRUEBA LOCAL — Feria STEM (no publicar)', 'Dato ficticio para desarrollo local.',
-   'stem_fair', 'draft', 'not_open', 'unconfirmed', 'Ubicación ficticia')
-ON CONFLICT (id) DO NOTHING;
+   'stem_fair', 'draft', 'not_open', 'unconfirmed', NULL, NULL, 'Ubicación ficticia')
+ON CONFLICT (id) DO UPDATE SET
+  title = EXCLUDED.title,
+  description = EXCLUDED.description,
+  activity_type = EXCLUDED.activity_type,
+  publication_status = EXCLUDED.publication_status,
+  registration_status = EXCLUDED.registration_status,
+  dates_status = EXCLUDED.dates_status,
+  starts_at = EXCLUDED.starts_at,
+  ends_at = EXCLUDED.ends_at,
+  location = EXCLUDED.location,
+  updated_at = now();

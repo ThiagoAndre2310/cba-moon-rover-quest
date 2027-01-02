@@ -179,6 +179,27 @@
     scroll-padding-top: 5rem;
   }
 
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -249,6 +270,26 @@
   position: relative;
 }
 
+/* Keep small interactions tactile across every route and shared component. */
+a[href],
+button:not(:disabled),
+[role="tab"] {
+  transition:
+    color 320ms var(--ease-out-expo),
+    background-color 320ms var(--ease-out-expo),
+    border-color 320ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo),
+    transform 420ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a[href]:hover,
+  button:not(:disabled):hover,
+  [role="tab"]:hover {
+    transform: translateY(-2px);
+  }
+}
+
 /* Hero headline lines rise from a mask */
 .line-mask {
   display: block;
@@ -257,17 +298,22 @@
 }
 .line-mask > span {
   display: block;
-  transform: translate3d(0, 110%, 0);
+  /* Keep the server-rendered headline readable if CSS animation cannot run. */
+  transform: none;
   animation: line-rise 1.2s var(--ease-out-expo) forwards;
   animation-delay: var(--line-delay, 0ms);
 }
 .fade-in {
-  opacity: 0;
+  /* The animation supplies its own starting keyframe; the resting state stays visible. */
+  opacity: 1;
   animation: fade-up 1s var(--ease-out-expo) forwards;
   animation-delay: var(--line-delay, 0ms);
 }
 
 @keyframes line-rise {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
   to {
     transform: translate3d(0, 0, 0);
   }
@@ -340,63 +386,176 @@
   background-size: 100% 1px;
 }
 
+@layer components {
+  :where(a, button, [role="button"], [role="tab"], summary) {
+    transition-property:
+      color, background-color, border-color, box-shadow, text-decoration-color, transform, opacity;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-out-expo);
+  }
+
+  :where(input, select, textarea) {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-out-expo);
+  }
+}
+
 /* Page-specific atmosphere keeps the shared palette while giving each route its own depth. */
 .hero-atmosphere {
   background-image:
-    radial-gradient(ellipse at 76% 18%, color-mix(in oklab, var(--azure) 30%, transparent), transparent 43%),
-    radial-gradient(ellipse at 17% 87%, color-mix(in oklab, var(--glow) 11%, transparent), transparent 42%),
+    radial-gradient(
+      ellipse at 76% 18%,
+      color-mix(in oklab, var(--azure) 30%, transparent),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 17% 87%,
+      color-mix(in oklab, var(--glow) 11%, transparent),
+      transparent 42%
+    ),
     linear-gradient(145deg, var(--ink), var(--navy) 64%, var(--deep));
 }
 
 .hero-light-spill {
-  background-image: radial-gradient(ellipse at 76% 45%, color-mix(in oklab, var(--azure) 18%, transparent), transparent 48%);
+  background-image: radial-gradient(
+    ellipse at 76% 45%,
+    color-mix(in oklab, var(--azure) 18%, transparent),
+    transparent 48%
+  );
 }
 
 .page-hero-atmosphere {
   background-image:
-    radial-gradient(ellipse at 80% 70%, color-mix(in oklab, var(--azure) 23%, transparent), transparent 44%),
+    radial-gradient(
+      ellipse at 80% 70%,
+      color-mix(in oklab, var(--azure) 23%, transparent),
+      transparent 44%
+    ),
     linear-gradient(150deg, var(--ink), var(--navy) 64%, var(--deep));
 }
 
 .page-hero-atmosphere[data-page-index="02"] {
   background-image:
-    radial-gradient(ellipse at 85% 24%, color-mix(in oklab, var(--glow) 22%, transparent), transparent 42%),
+    radial-gradient(
+      ellipse at 85% 24%,
+      color-mix(in oklab, var(--glow) 22%, transparent),
+      transparent 42%
+    ),
     linear-gradient(150deg, var(--ink), var(--navy) 64%, var(--deep));
 }
 
 .page-hero-atmosphere[data-page-index="03"] {
   background-image:
-    radial-gradient(ellipse at 16% 72%, color-mix(in oklab, var(--azure) 24%, transparent), transparent 46%),
+    radial-gradient(
+      ellipse at 16% 72%,
+      color-mix(in oklab, var(--azure) 24%, transparent),
+      transparent 46%
+    ),
     linear-gradient(150deg, var(--ink), var(--navy) 64%, var(--deep));
 }
 
 .mission-atmosphere {
   background-image:
-    radial-gradient(ellipse at 96% 12%, color-mix(in oklab, var(--sky) 78%, transparent), transparent 32%),
+    radial-gradient(
+      ellipse at 96% 12%,
+      color-mix(in oklab, var(--sky) 78%, transparent),
+      transparent 32%
+    ),
     linear-gradient(180deg, oklch(1 0 0), var(--mist) 100%);
 }
 
 .education-atmosphere {
   background-image:
-    radial-gradient(ellipse at 88% 8%, color-mix(in oklab, var(--azure) 25%, transparent), transparent 36%),
-    radial-gradient(ellipse at 8% 86%, color-mix(in oklab, var(--glow) 13%, transparent), transparent 40%),
+    radial-gradient(
+      ellipse at 88% 8%,
+      color-mix(in oklab, var(--azure) 25%, transparent),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 8% 86%,
+      color-mix(in oklab, var(--glow) 13%, transparent),
+      transparent 40%
+    ),
     linear-gradient(155deg, var(--ink), var(--navy) 65%, var(--deep));
 }
 
 .activities-atmosphere {
   background-image:
-    radial-gradient(ellipse at 95% 0%, color-mix(in oklab, var(--sky) 74%, transparent), transparent 32%),
+    radial-gradient(
+      ellipse at 95% 0%,
+      color-mix(in oklab, var(--sky) 74%, transparent),
+      transparent 32%
+    ),
     linear-gradient(180deg, oklch(1 0 0), var(--mist) 100%);
 }
 
 .team-atmosphere {
   background-image:
-    radial-gradient(ellipse at 4% 18%, color-mix(in oklab, var(--sky) 82%, transparent), transparent 34%),
+    radial-gradient(
+      ellipse at 4% 18%,
+      color-mix(in oklab, var(--sky) 82%, transparent),
+      transparent 34%
+    ),
     linear-gradient(180deg, oklch(1 0 0), var(--mist) 100%);
 }
 
 .cinematic-media {
   filter: saturate(0.92) contrast(1.04);
+}
+
+.ambient-video {
+  background: var(--ink);
+  contain: paint;
+}
+
+.ambient-video-shade {
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--ink) 8%, transparent), transparent 28%, color-mix(in oklab, var(--ink) 36%, transparent)),
+    radial-gradient(ellipse at center, transparent 32%, color-mix(in oklab, var(--ink) 28%, transparent) 100%);
+}
+
+.video-reel-vignette {
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--ink) 22%, transparent), transparent 30%, transparent 70%, color-mix(in oklab, var(--ink) 26%, transparent)),
+    linear-gradient(0deg, color-mix(in oklab, var(--ink) 26%, transparent), transparent 34%);
+}
+
+.video-reel-orbit::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 72rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in oklab, var(--glow) 22%, transparent);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%) scaleY(0.34) rotate(-18deg);
+  box-shadow: 0 0 0 2.2rem color-mix(in oklab, var(--glow) 3%, transparent), 0 0 0 5rem color-mix(in oklab, var(--glow) 2%, transparent);
+}
+
+.video-reel-scan {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--glow) 16%, transparent), transparent);
+  animation: cue-slide 8s var(--ease-out-expo) infinite;
+}
+
+.video-reel-orbit::before {
+  animation: orbit-breathe 7s var(--ease-out-expo) infinite alternate;
+}
+
+@keyframes orbit-breathe {
+  from {
+    opacity: 0.42;
+    transform: translate(-50%, -50%) scaleY(0.34) rotate(-18deg) scale(0.97);
+  }
+  to {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scaleY(0.34) rotate(-18deg) scale(1.03);
+  }
+}
+
+.ambient-video video {
+  filter: saturate(0.92) contrast(1.06);
 }
 
 .soft-card {
@@ -415,7 +574,7 @@
     transform: translateY(-4px);
     box-shadow:
       0 1px 0 color-mix(in oklab, var(--navy) 7%, transparent),
-      0 34px 80px -48px color-mix(in oklab, var(--ink) 58%, transparent);
+      0 38px 88px -48px color-mix(in oklab, var(--ink) 60%, transparent);
   }
 }
 
@@ -453,7 +612,8 @@
     opacity: 1;
   }
   .orbit-slow,
-  .orbit-mid {
+  .orbit-mid,
+  .video-reel-scan {
     animation: none;
   }
   [class*="hover:-translate"],
@@ -467,7 +627,62 @@
     transition: none;
   }
   .soft-card {
-    transform: none !important;
+    transform: none;
     transition: none !important;
+  }
+}
+
+/* The local preview lets the team inspect the complete motion system on this workstation. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion-preview="true"] *,
+  html[data-motion-preview="true"] *::before,
+  html[data-motion-preview="true"] *::after {
+    transition-duration: 320ms !important;
+  }
+
+  html[data-motion-preview="true"] .line-mask > span {
+    animation: line-rise 1.2s var(--ease-out-expo) forwards !important;
+  }
+
+  html[data-motion-preview="true"] .fade-in {
+    animation: fade-up 1s var(--ease-out-expo) forwards !important;
+  }
+
+  html[data-motion-preview="true"] .orbit-slow {
+    animation: orbit-spin 30s linear infinite !important;
+  }
+
+  html[data-motion-preview="true"] .orbit-mid {
+    animation: orbit-spin 22s linear infinite reverse !important;
+  }
+
+  html[data-motion-preview="true"] .video-reel-scan {
+    animation: cue-slide 8s var(--ease-out-expo) infinite !important;
+  }
+
+  html[data-motion-preview="true"] .video-reel-orbit::before {
+    animation: orbit-breathe 7s var(--ease-out-expo) infinite alternate !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html[data-motion-preview="true"] a[href]:hover,
+    html[data-motion-preview="true"] button:not(:disabled):hover,
+    html[data-motion-preview="true"] [role="tab"]:hover {
+      transform: translateY(-2px) !important;
+      transition-duration: 320ms !important;
+    }
+
+    html[data-motion-preview="true"] .soft-card {
+      transition: transform 420ms var(--ease-out-expo), box-shadow 420ms var(--ease-out-expo) !important;
+    }
+
+    html[data-motion-preview="true"] .soft-card:hover {
+      transform: translateY(-6px) !important;
+    }
+
+    html[data-motion-preview="true"] .group:hover img,
+    html[data-motion-preview="true"] .group:focus-within img {
+      transform: scale(1.045) !important;
+    }
   }
 }

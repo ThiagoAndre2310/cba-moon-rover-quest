@@ -1,4 +1,3 @@
-import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { useParallax } from "@/hooks/use-parallax";
@@ -6,6 +5,7 @@ import { withBaseUrl } from "@/lib/base-url";
 
 import { ActionLink } from "./ActionLink";
 import { HeroMedia } from "./HeroMedia";
+import { HERC_VIDEO_START_SECONDS } from "./video-library";
 
 const heroImage = withBaseUrl("/assets/nasa/shared/herc-students-rover.webp");
 const desktopVideo = withBaseUrl("/assets/nasa/mission/herc-2024-preview.mp4");
@@ -31,37 +31,38 @@ export function Hero() {
 
     const viewport = window.matchMedia("(max-width: 767px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const canPlay = () => !reducedMotion.matches || import.meta.env.DEV;
+    const seekToAction = () => {
+      if (!canPlay() || video.readyState < HTMLMediaElement.HAVE_METADATA) return;
+      const start = Math.min(HERC_VIDEO_START_SECONDS, Math.max(0, video.duration - 0.5));
+      if (video.currentTime < start || video.ended) video.currentTime = start;
+      void video.play().catch(() => setPlaying(false));
+    };
     const syncVideo = () => {
-      const source = viewport.matches ? mobileVideo : desktopVideo;
-      if (video.getAttribute("src") !== source) {
-        video.pause();
-        video.src = source;
-        video.load();
-      }
-
-      if (reducedMotion.matches) {
-        video.pause();
-        return;
-      }
-
-      video.play().catch(() => undefined);
+      video.pause();
+      setPlaying(false);
+      if (canPlay()) video.load();
+    };
+    const restartActionLoop = () => {
+      if (!canPlay()) return;
+      video.currentTime = Math.min(HERC_VIDEO_START_SECONDS, Math.max(0, video.duration - 0.5));
+      void video.play().catch(() => setPlaying(false));
     };
 
+    video.addEventListener("loadedmetadata", seekToAction);
+    video.addEventListener("canplay", seekToAction);
+    video.addEventListener("ended", restartActionLoop);
     syncVideo();
     viewport.addEventListener("change", syncVideo);
     reducedMotion.addEventListener("change", syncVideo);
     return () => {
+      video.removeEventListener("loadedmetadata", seekToAction);
+      video.removeEventListener("canplay", seekToAction);
+      video.removeEventListener("ended", restartActionLoop);
       viewport.removeEventListener("change", syncVideo);
       reducedMotion.removeEventListener("change", syncVideo);
     };
   }, []);
-
-  const toggleVideo = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) video.play().catch(() => undefined);
-    else video.pause();
-  };
 
   return (
     <section
@@ -72,6 +73,8 @@ export function Hero() {
         <div ref={mediaRef} className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform">
           <HeroMedia
             poster={heroImage}
+            desktopVideo={desktopVideo}
+            mobileVideo={mobileVideo}
             videoRef={videoRef}
             playing={playing}
             onPlayingChange={setPlaying}
@@ -83,7 +86,10 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/70 to-transparent lg:via-ink/45" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-ink via-ink/60 to-transparent" />
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-ink/80 to-transparent" />
-      <div aria-hidden="true" className="hero-light-spill pointer-events-none absolute inset-0 -z-10" />
+      <div
+        aria-hidden="true"
+        className="hero-light-spill pointer-events-none absolute inset-0 -z-10"
+      />
 
       {/* Orbital trajectories */}
       <svg
@@ -93,7 +99,14 @@ export function Hero() {
         className="pointer-events-none absolute -top-24 -right-40 -z-10 size-[34rem] text-glow opacity-50 sm:size-[44rem] lg:-top-32 lg:-right-32 lg:size-[56rem]"
       >
         <g className="orbit-slow">
-          <circle cx="300" cy="300" r="280" stroke="currentColor" strokeOpacity="0.28" strokeDasharray="2 10" />
+          <circle
+            cx="300"
+            cy="300"
+            r="280"
+            stroke="currentColor"
+            strokeOpacity="0.28"
+            strokeDasharray="2 10"
+          />
           <circle cx="300" cy="20" r="4" fill="currentColor" />
         </g>
         <g className="orbit-mid">
@@ -138,8 +151,8 @@ export function Hero() {
 
           <div className="fade-in lg:col-span-3 lg:pb-4" style={delay(800)}>
             <p className="max-w-sm text-base leading-relaxed text-primary-foreground/80 lg:text-[0.9375rem]">
-              Diseñamos y ponemos a prueba un rover de propulsión humana para el Human Exploration Rover Desafío,
-              que convierte la ingeniería práctica en una forma de aprender ciencia.
+              Diseñamos y ponemos a prueba un rover de propulsión humana para el Human Exploration
+              Rover Desafío, que convierte la ingeniería práctica en una forma de aprender ciencia.
             </p>
           </div>
         </div>
@@ -149,14 +162,6 @@ export function Hero() {
           <ActionLink to="/educacion" tone="outline">
             Explora el Centro educativo
           </ActionLink>
-          <button
-            type="button"
-            onClick={toggleVideo}
-            aria-label={playing ? "Pausar video de fondo" : "Reproducir video de fondo"}
-            className="ml-auto grid size-11 place-items-center rounded-full text-primary-foreground/80 ring-1 ring-inset ring-primary-foreground/30 transition-colors duration-300 hover:bg-primary-foreground/10 hover:text-primary-foreground"
-          >
-            {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-          </button>
         </div>
 
         <dl
@@ -174,12 +179,13 @@ export function Hero() {
               }
             >
               <dt className="eyebrow text-primary-foreground/60">{fact.label}</dt>
-              <dd className="text-lg leading-snug font-medium tracking-tight sm:text-xl lg:text-2xl">{fact.value}</dd>
+              <dd className="text-lg leading-snug font-medium tracking-tight sm:text-xl lg:text-2xl">
+                {fact.value}
+              </dd>
             </div>
           ))}
         </dl>
       </div>
-
     </section>
   );
 }

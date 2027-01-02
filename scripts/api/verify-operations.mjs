@@ -140,8 +140,17 @@ try {
     "la convocatoria real de Feria STEM coincide con el 18 y 19 de febrero de 2027",
   );
   assert(
-    !publicEvents.some((event) => event.slug.startsWith("local-prueba-")),
-    "los borradores locales no se publican en la API",
+    publicEvents.some(
+      (event) =>
+        event.slug === "local-prueba-charla-cine" &&
+        event.activityType === "cinema_talk" &&
+        event.registrationStatus === "open",
+    ) &&
+      !publicEvents.some(
+        (event) =>
+          event.slug.startsWith("local-prueba-") && event.slug !== "local-prueba-charla-cine",
+      ),
+    "solo la convocatoria de cine ficticia se publica para la demostración local",
   );
   assert(
     !JSON.stringify(listedEvent).includes("contactEmail"),

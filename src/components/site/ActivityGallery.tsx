@@ -56,7 +56,10 @@ const KINDS = [
 
 export function ActivityGallery() {
   return (
-    <section id="galeria" className="relative overflow-hidden bg-gradient-sky py-24 sm:py-32 lg:py-40">
+    <section
+      id="galeria"
+      className="relative overflow-hidden bg-gradient-sky py-24 sm:py-32 lg:py-40"
+    >
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
