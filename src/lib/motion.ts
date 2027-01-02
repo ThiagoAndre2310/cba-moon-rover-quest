@@ -42,9 +42,6 @@ export function refreshMotion() {
 }
 
 export function prefersReducedMotion() {
-  // Local design review must remain visible even when the workstation has
-  // reduced motion enabled. Production keeps the operating-system preference.
-  if (import.meta.env.DEV) return false;
   return (
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );

@@ -31,7 +31,7 @@ export function Hero() {
 
     const viewport = window.matchMedia("(max-width: 767px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const canPlay = () => !reducedMotion.matches || import.meta.env.DEV;
+    const canPlay = () => !reducedMotion.matches;
     const seekToAction = () => {
       if (!canPlay() || video.readyState < HTMLMediaElement.HAVE_METADATA) return;
       const start = Math.min(HERC_VIDEO_START_SECONDS, Math.max(0, video.duration - 0.5));

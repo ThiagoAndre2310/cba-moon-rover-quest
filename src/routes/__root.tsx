@@ -43,7 +43,7 @@ function MotionRuntime() {
     };
 
     const syncPreference = () => {
-      if (preference.matches && !import.meta.env.DEV) {
+      if (preference.matches) {
         stopLenis();
         return;
       }
